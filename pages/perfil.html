@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRIP — Editar perfil</title>
+
+  <!-- BOOTSTRAP (via npm) -->
+  <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+  <!-- BOOTSTRAP ICONS (via npm) -->
+  <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+
+  <!-- MEU CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- HEADER SUPERIOR (mobile) -->
+  <header class="border-bottom py-3 px-3 sticky-top bg-dark d-md-none">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+
+      <!-- ESQUERDA: Logo do Site -->
+      <span class="text-white fs-4 fw-bold">
+        GRIP
+      </span>
+
+      <!-- DIREITA: Editar Perfil (página atual) -->
+      <div class="nav nav-pills">
+        <a href="perfil.html" class="nav-link active fw-semibold py-1" aria-current="page">
+          <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Perfil
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- NAV BAR INFERIOR (mobile) -->
+  <nav class="navbar fixed-bottom bg-dark d-md-none">
+    <div class="container-fluid py-1">
+      <div class="nav nav-pills w-100 gap-2">
+
+        <!-- Link 1: Início -->
+        <a href="../index.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
+          <i class="bi bi-house-door-fill me-1" aria-hidden="true"></i>Início
+        </a>
+
+        <!-- Link 2: Exercícios -->
+        <a href="exercicios.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
+          <i class="bi bi-fire me-1" aria-hidden="true"></i>Exercícios
+        </a>
+
+        <!-- Link 3: Treinos -->
+        <a href="treinos.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
+          <i class="bi bi-bookmark-plus-fill me-1" aria-hidden="true"></i>Treinos
+        </a>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- SIDENAV (desktop) -->
+  <aside class="sidenav d-none d-md-flex flex-column p-4 bg-dark position-fixed top-0 bottom-0 start-0">
+    <span class="text-white fs-4 fw-bold mb-4">GRIP</span>
+
+    <nav class="nav nav-pills flex-column mb-auto">
+      <a href="../index.html" class="nav-link text-secondary fw-semibold mb-2">
+        <i class="bi bi-house-door-fill me-2" aria-hidden="true"></i>Início
+      </a>
+      <a href="exercicios.html" class="nav-link text-secondary fw-semibold mb-2">
+        <i class="bi bi-fire me-2" aria-hidden="true"></i>Exercícios
+      </a>
+      <a href="treinos.html" class="nav-link text-secondary fw-semibold mb-2">
+        <i class="bi bi-bookmark-plus-fill me-2" aria-hidden="true"></i>Treinos
+      </a>
+    </nav>
+
+    <hr class="border-secondary">
+
+    <div class="nav nav-pills flex-column">
+      <a href="perfil.html" class="nav-link active fw-semibold" aria-current="page">
+        <i class="bi bi-person-circle me-2" aria-hidden="true"></i>Perfil
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL DA PÁGINA -->
+  <main class="container py-5">
+
+    <!-- SEÇÃO DE SAUDAÇÃO -->
+    <section>
+      <h1 class="fw-bold mb-1">Editar perfil</h1>
+      <p class="fs-6 text-secondary">Atualize sua foto, seus dados de cadastro e sua senha.</p>
+    </section>
+
+    <hr class="border-secondary">
+
+    <!-- Validação nativa do HTML (required, pattern, min/max) -->
+    <form id="form-perfil">
+
+      <!-- SEÇÃO: DADOS PESSOAIS -->
+      <section class="mb-4">
+
+        <!-- Título da seção + botão de editar no canto -->
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+          <h2 class="fs-4 fw-semibold mb-0 indicador-vertical">Dados pessoais</h2>
+          <button type="button" id="dados-editar" class="btn btn-outline-primary fw-semibold">
+            <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>Editar
+          </button>
+        </div>
+
+        <div class="card border-secondary">
+          <div class="card-body p-4">
+
+            <!-- Foto de perfil -->
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 mb-4">
+
+              <!-- Avatar: mostra a foto ou, sem foto, o ícone padrão -->
+              <div class="avatar-perfil flex-shrink-0">
+                <i id="perfil-foto-icone" class="bi bi-person-fill" aria-hidden="true"></i>
+              </div>
+
+              <div>
+                <p class="form-label fw-semibold mb-2">Foto de perfil</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <!-- O input fica escondido; o botão "Adicionar imagem" abre a seleção de arquivo -->
+                  <input type="file" id="perfil-foto" name="foto" class="d-none" accept="image/png, image/jpeg, image/webp">
+                  <label for="perfil-foto" class="btn btn-outline-primary fw-semibold mb-0" role="button" tabindex="0">
+                    <i class="bi bi-upload me-2" aria-hidden="true"></i>Adicionar imagem
+                  </label>
+                  <button type="button" id="perfil-foto-remover" class="btn btn-outline-secondary">
+                    <i class="bi bi-trash me-2" aria-hidden="true"></i>Remover imagem
+                  </button>
+                </div>
+                <div class="form-text">PNG, JPG ou WebP.</div>
+              </div>
+
+            </div>
+
+            <!-- Campos dos dados pessoais -->
+            <fieldset id="dados-pessoais-campos">
+              <legend class="visually-hidden">Dados pessoais</legend>
+              <div class="row g-3">
+
+                <!-- Nome completo -->
+                <div class="col-12">
+                  <label for="perfil-nome" class="form-label fw-semibold">Nome completo</label>
+                  <div class="input-group input-icone has-validation">
+                    <span class="input-group-text" aria-hidden="true"><i class="bi bi-person"></i></span>
+                    <input type="text" id="perfil-nome" name="nome" class="form-control"
+                      value="Leonardo Lopes" autocomplete="name"
+                      minlength="3" maxlength="80" required>
+                    <div class="invalid-feedback">Informe seu nome (mínimo de 3 caracteres).</div>
+                  </div>
+                </div>
+
+                <!-- Sexo -->
+                <div class="col-12">
+                  <fieldset>
+                    <legend class="form-label fw-semibold">Sexo</legend>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="sexo" id="perfil-sexo-masculino" value="masculino" checked required>
+                      <label class="form-check-label" for="perfil-sexo-masculino">Masculino</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="sexo" id="perfil-sexo-feminino" value="feminino" required>
+                      <label class="form-check-label" for="perfil-sexo-feminino">Feminino</label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <!-- CPF -->
+                <div class="col-12 col-md-6">
+                  <label for="perfil-cpf" class="form-label fw-semibold">CPF</label>
+                  <div class="input-group input-icone has-validation">
+                    <span class="input-group-text" aria-hidden="true"><i class="bi bi-person-vcard"></i></span>
+                    <input type="text" id="perfil-cpf" name="cpf" class="form-control dado-numerico"
+                      value="123.456.789-09" placeholder="000.000.000-00" inputmode="numeric"
+                      pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" maxlength="14" required>
+                    <div class="invalid-feedback">Informe um CPF no formato 000.000.000-00.</div>
+                  </div>
+                </div>
+
+                <!-- Telefone -->
+                <div class="col-12 col-md-6">
+                  <label for="perfil-telefone" class="form-label fw-semibold">Telefone de contato</label>
+                  <div class="input-group input-icone has-validation">
+                    <span class="input-group-text" aria-hidden="true"><i class="bi bi-phone"></i></span>
+                    <input type="tel" id="perfil-telefone" name="telefone" class="form-control dado-numerico"
+                      value="(41) 99999-0000" placeholder="(00) 00000-0000" autocomplete="tel"
+                      pattern="\(\d{2}\) \d{4,5}-\d{4}" maxlength="15" required>
+                    <div class="invalid-feedback">Informe um telefone no formato (00) 00000-0000.</div>
+                  </div>
+                </div>
+
+                <!-- E-mail -->
+                <div class="col-12">
+                  <label for="perfil-email" class="form-label fw-semibold">E-mail</label>
+                  <div class="input-group input-icone has-validation">
+                    <span class="input-group-text" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                    <input type="email" id="perfil-email" name="email" class="form-control"
+                      value="usuario@exemplo.com" autocomplete="email" required>
+                    <div class="invalid-feedback">Informe um e-mail válido.</div>
+                  </div>
+                </div>
+
+                <!-- Altura (cm) -->
+                <div class="col-12 col-sm-4">
+                  <label for="perfil-altura" class="form-label fw-semibold">Altura</label>
+                  <div class="input-group input-icone has-validation">
+                    <span class="input-group-text" aria-hidden="true"><i class="bi bi-arrows-vertical"></i></span>
+                    <input type="number" id="perfil-altura" name="altura" class="form-control dado-numerico campo-com-unidade"
+                      value="180" min="100" max="250" step="1" inputmode="numeric" aria-describedby="unidade-altura" required>
+                    <span class="input-group-text input-unidade" id="unidade-altura">cm</span>
+                    <div class="invalid-feedback">Informe a altura entre 100 e 250 cm.</div>
+                  </div>
+                </div>
+
+                <!-- Peso (kg) -->
+                <div class="col-12 col-sm-4">
+                  <label for="perfil-peso" class="form-label fw-semibold">Peso</label>
+                  <div class="input-group input-icone has-validation">
+                    <span class="input-group-text" aria-hidden="true"><i class="bi bi-speedometer"></i></span>
+                    <input type="number" id="perfil-peso" name="peso" class="form-control dado-numerico campo-com-unidade"
+                      value="83" min="30" max="300" step="0.1" inputmode="decimal" aria-describedby="unidade-peso" required>
+                    <span class="input-group-text input-unidade" id="unidade-peso">kg</span>
+                    <div class="invalid-feedback">Informe o peso entre 30 e 300 kg.</div>
+                  </div>
+                </div>
+
+                <!-- Idade (anos) -->
+                <div class="col-12 col-sm-4">
+                  <label for="perfil-idade" class="form-label fw-semibold">Idade</label>
+                  <div class="input-group input-icone has-validation">
+                    <span class="input-group-text" aria-hidden="true"><i class="bi bi-cake2"></i></span>
+                    <input type="number" id="perfil-idade" name="idade" class="form-control dado-numerico campo-com-unidade"
+                      value="23" min="12" max="120" step="1" inputmode="numeric" aria-describedby="unidade-idade" required>
+                    <span class="input-group-text input-unidade" id="unidade-idade">anos</span>
+                    <div class="invalid-feedback">Informe a idade entre 12 e 120 anos.</div>
+                  </div>
+                </div>
+
+              </div>
+            </fieldset>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: SAÚDE (valores fixos por enquanto; o cálculo automático vem depois) -->
+      <section class="mb-4">
+        <h2 class="fs-4 fw-semibold mb-1 indicador-vertical">Saúde</h2>
+        <p class="text-secondary small mb-3">Calculado a partir do seu peso, altura, idade e sexo.</p>
+
+        <div class="row g-3">
+
+          <!-- ESQUERDA: IMC -->
+          <div class="col-12 col-md-6">
+            <div class="card border-secondary h-100">
+              <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <h3 class="card-title fs-5 fw-bold mb-0">IMC</h3>
+                  <i class="bi bi-clipboard2-pulse fs-4 text-secondary" aria-hidden="true"></i>
+                </div>
+                <p class="dado-destaque mb-2">25,6</p>
+                <span class="badge text-bg-secondary mb-3">Sobrepeso</span>
+                <p class="card-text text-secondary small mb-0">
+                  Índice de Massa Corporal: peso ÷ altura². Faixa saudável entre 18,5 e 24,9.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DIREITA: Gasto basal estimado -->
+          <div class="col-12 col-md-6">
+            <div class="card border-secondary h-100">
+              <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <h3 class="card-title fs-5 fw-bold mb-0">Gasto basal estimado</h3>
+                  <i class="bi bi-fire fs-4 text-secondary" aria-hidden="true"></i>
+                </div>
+                <p class="dado-destaque mb-2">1.845 <span class="fs-6 text-secondary">kcal/dia</span></p>
+                <span class="badge text-bg-secondary mb-3">Em repouso</span>
+                <p class="card-text text-secondary small mb-0">
+                  Energia mínima que o corpo precisa por dia, sem contar treinos e outras atividades.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SEÇÃO: SEGURANÇA (troca de senha, opcional) -->
+      <section class="mb-4">
+        <h2 class="fs-4 fw-semibold mb-1 indicador-vertical">Alterar senha</h2>
+        <p class="text-secondary small mb-3">Deixe em branco para manter a senha atual.</p>
+
+        <div class="card border-secondary">
+          <div class="card-body p-4">
+            <div class="row g-3">
+
+              <!-- Senha atual -->
+              <div class="col-12">
+                <label for="perfil-senha-atual" class="form-label fw-semibold">Senha atual</label>
+                <div class="input-group has-validation">
+                  <input type="password" id="perfil-senha-atual" name="senhaAtual" class="form-control"
+                    autocomplete="current-password">
+                  <button type="button" class="btn btn-outline-secondary btn-mostrar-senha" aria-label="Mostrar senha atual">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                  <div class="invalid-feedback">Informe sua senha atual para definir uma nova.</div>
+                </div>
+              </div>
+
+              <!-- Nova senha -->
+              <div class="col-12 col-md-6">
+                <label for="perfil-senha-nova" class="form-label fw-semibold">Nova senha</label>
+                <div class="input-group has-validation">
+                  <input type="password" id="perfil-senha-nova" name="senhaNova" class="form-control"
+                    autocomplete="new-password" minlength="8"
+                    pattern="(?=.*[A-Za-z])(?=.*\d).{8,}" aria-describedby="ajuda-senha">
+                  <button type="button" class="btn btn-outline-secondary btn-mostrar-senha" aria-label="Mostrar nova senha">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                  <div class="invalid-feedback">Use no mínimo 8 caracteres, com letras e números.</div>
+                </div>
+                <div id="ajuda-senha" class="form-text">Mínimo de 8 caracteres, com letras e números.</div>
+              </div>
+
+              <!-- Confirmar nova senha -->
+              <div class="col-12 col-md-6">
+                <label for="perfil-senha-confirma" class="form-label fw-semibold">Confirmar nova senha</label>
+                <div class="input-group has-validation">
+                  <input type="password" id="perfil-senha-confirma" name="senhaConfirma" class="form-control"
+                    autocomplete="new-password">
+                  <button type="button" class="btn btn-outline-secondary btn-mostrar-senha" aria-label="Mostrar confirmação da senha">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                  <div class="invalid-feedback">As senhas não conferem.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AÇÕES DO FORMULÁRIO -->
+      <div class="acoes-form mb-5 mb-md-0">
+        <a href="../index.html" class="btn btn-outline-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary fw-bold">Salvar alterações</button>
+      </div>
+
+    </form>
+
+  </main>
+
+  <!-- BOOTSTRAP JS (via npm) -->
+  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRIP — Treino em andamento</title>
+
+  <!-- BOOTSTRAP (via npm) -->
+  <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+  <!-- BOOTSTRAP ICONS (via npm) -->
+  <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+
+  <!-- MEU CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- HEADER SUPERIOR (mobile) -->
+  <header class="border-bottom py-3 px-3 sticky-top bg-dark d-md-none">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+
+      <!-- ESQUERDA: Logo do Site -->
+      <span class="text-white fs-4 fw-bold">
+        GRIP
+      </span>
+
+      <!-- DIREITA: Editar Perfil -->
+      <div class="nav nav-pills">
+        <a href="perfil.html" class="nav-link text-secondary fw-semibold py-1">
+          <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Perfil
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- NAV BAR INFERIOR (mobile) -->
+  <nav class="navbar fixed-bottom bg-dark d-md-none">
+    <div class="container-fluid py-1">
+      <div class="nav nav-pills w-100 gap-2">
+
+        <!-- Link 1: Início -->
+        <a href="../index.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
+          <i class="bi bi-house-door-fill me-1" aria-hidden="true"></i>Início
+        </a>
+
+        <!-- Link 2: Exercícios -->
+        <a href="exercicios.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
+          <i class="bi bi-fire me-1" aria-hidden="true"></i>Exercícios
+        </a>
+
+        <!-- Link 3: Treinos -->
+        <a href="treinos.html" class="nav-link active fw-semibold flex-fill text-center text-nowrap px-2 py-1" aria-current="page">
+          <i class="bi bi-bookmark-plus-fill me-1" aria-hidden="true"></i>Treinos
+        </a>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- SIDENAV (desktop) -->
+  <aside class="sidenav d-none d-md-flex flex-column p-4 bg-dark position-fixed top-0 bottom-0 start-0">
+    <span class="text-white fs-4 fw-bold mb-4">GRIP</span>
+
+    <nav class="nav nav-pills flex-column mb-auto">
+      <a href="../index.html" class="nav-link text-secondary fw-semibold mb-2">
+        <i class="bi bi-house-door-fill me-2" aria-hidden="true"></i>Início
+      </a>
+      <a href="exercicios.html" class="nav-link text-secondary fw-semibold mb-2">
+        <i class="bi bi-fire me-2" aria-hidden="true"></i>Exercícios
+      </a>
+      <a href="treinos.html" class="nav-link active fw-semibold mb-2">
+        <i class="bi bi-bookmark-plus-fill me-2" aria-hidden="true"></i>Treinos
+      </a>
+    </nav>
+
+    <hr class="border-secondary">
+
+    <div class="nav nav-pills flex-column">
+      <a href="perfil.html" class="nav-link text-secondary fw-semibold">
+        <i class="bi bi-person-circle me-2" aria-hidden="true"></i>Perfil
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL DA PÁGINA -->
+  <main class="container py-5">
+
+    <!-- SEÇÃO DE SAUDAÇÃO + PAINEL DE CRONÔMETRO E PROGRESSO -->
+    <div class="row g-3 align-items-md-center">
+
+      <!-- ESQUERDA: Título da página -->
+      <section class="col-12 col-md-7">
+        <h1 class="fw-bold mb-1">Treino em andamento</h1>
+        <p class="fs-6 text-secondary mb-0">Treino A — Peito e Tríceps</p>
+      </section>
+
+      <!-- DIREITA: Cronômetro e barra de progresso (valores fixos por enquanto) -->
+      <div class="col-12 col-md-5">
+        <div class="card border-secondary">
+          <div class="card-body p-3">
+
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+              <span class="form-label mb-0 text-secondary">
+                <i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Tempo de treino
+              </span>
+              <span class="dado-destaque" role="timer" aria-label="Tempo de treino: 12 minutos e 34 segundos">00:12:34</span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="form-label mb-0 text-secondary">Progresso</span>
+              <span class="dado-numerico small">33%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Progresso do treino" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: 33%"></div>
+            </div>
+            <p class="small text-secondary mt-2 mb-0">2 de 6 séries concluídas</p>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary">
+
+    <form id="form-treino-andamento">
+
+      <!-- SEÇÃO DE EXERCÍCIOS DO TREINO -->
+      <section class="mb-4">
+
+        <h2 class="fs-4 fw-semibold mb-3">Exercícios</h2>
+
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+
+          <!-- EXERCÍCIO DO TREINO -->
+          <li class="card border-secondary">
+
+            <div class="d-flex align-items-center gap-2 p-2">
+              <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start" data-bs-toggle="collapse" data-bs-target="#execucao-exercicio-1" aria-expanded="true" aria-controls="execucao-exercicio-1">
+                <span>
+                  <span class="d-block fw-bold">Supino reto</span>
+                  <span class="d-block small text-secondary">2 de 3 séries concluídas</span>
+                </span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="collapse show" id="execucao-exercicio-1">
+              <div class="px-3 pb-3">
+
+                <table class="table align-middle tabela-series mb-0" style="--bs-table-cell-padding-y: 1rem;">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="small text-secondary fw-semibold w-25">Série</th>
+                      <th scope="col" class="small text-secondary fw-semibold w-25 text-center">Reps</th>
+                      <th scope="col" class="small text-secondary fw-semibold w-25 text-center">Carga (kg)</th>
+                      <th scope="col" class="small text-secondary fw-semibold w-25 text-end">
+                        <i class="bi bi-check2-square" aria-hidden="true"></i><span class="visually-hidden">Concluída</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <!-- Cada <tr> é uma série. Reps e carga são só leitura (vêm do treino cadastrado);
+                       o único campo que o usuário mexe aqui é o checkbox de concluída.
+                       Os data-* guardam os valores brutos para o JavaScript usar depois. -->
+                  <tbody>
+                    <tr data-serie="1" data-reps="10" data-carga="40">
+                      <th scope="row" class="text-nowrap">Série 1</th>
+                      <td class="dado-numerico text-center">10</td>
+                      <td class="dado-numerico text-center">40</td>
+                      <td class="text-end">
+                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 1 de Supino reto concluída" checked>
+                      </td>
+                    </tr>
+                    <tr data-serie="2" data-reps="10" data-carga="40">
+                      <th scope="row" class="text-nowrap">Série 2</th>
+                      <td class="dado-numerico text-center">10</td>
+                      <td class="dado-numerico text-center">40</td>
+                      <td class="text-end">
+                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 2 de Supino reto concluída" checked>
+                      </td>
+                    </tr>
+                    <tr data-serie="3" data-reps="8" data-carga="42.5">
+                      <th scope="row" class="text-nowrap">Série 3</th>
+                      <td class="dado-numerico text-center">8</td>
+                      <td class="dado-numerico text-center">42,5</td>
+                      <td class="text-end">
+                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 3 de Supino reto concluída">
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+              </div>
+            </div>
+
+          </li>
+
+          <!-- EXERCÍCIO DO TREINO -->
+          <li class="card border-secondary">
+
+            <div class="d-flex align-items-center gap-2 p-2">
+              <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start" data-bs-toggle="collapse" data-bs-target="#execucao-exercicio-2" aria-expanded="false" aria-controls="execucao-exercicio-2">
+                <span>
+                  <span class="d-block fw-bold">Tríceps na polia</span>
+                  <span class="d-block small text-secondary">0 de 3 séries concluídas</span>
+                </span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="collapse" id="execucao-exercicio-2">
+              <div class="px-3 pb-3">
+
+                <table class="table align-middle tabela-series mb-0" style="--bs-table-cell-padding-y: 1rem;">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="small text-secondary fw-semibold w-25">Série</th>
+                      <th scope="col" class="small text-secondary fw-semibold w-25 text-center">Reps</th>
+                      <th scope="col" class="small text-secondary fw-semibold w-25 text-center">Carga (kg)</th>
+                      <th scope="col" class="small text-secondary fw-semibold w-25 text-end">
+                        <i class="bi bi-check2-square" aria-hidden="true"></i><span class="visually-hidden">Concluída</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <!-- Cada <tr> é uma série. Reps e carga são só leitura (vêm do treino cadastrado);
+                       o único campo que o usuário mexe aqui é o checkbox de concluída.
+                       Os data-* guardam os valores brutos para o JavaScript usar depois. -->
+                  <tbody>
+                    <tr data-serie="1" data-reps="12" data-carga="20">
+                      <th scope="row" class="text-nowrap">Série 1</th>
+                      <td class="dado-numerico text-center">12</td>
+                      <td class="dado-numerico text-center">20</td>
+                      <td class="text-end">
+                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 1 de Tríceps na polia concluída">
+                      </td>
+                    </tr>
+                    <tr data-serie="2" data-reps="12" data-carga="20">
+                      <th scope="row" class="text-nowrap">Série 2</th>
+                      <td class="dado-numerico text-center">12</td>
+                      <td class="dado-numerico text-center">20</td>
+                      <td class="text-end">
+                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 2 de Tríceps na polia concluída">
+                      </td>
+                    </tr>
+                    <tr data-serie="3" data-reps="10" data-carga="22.5">
+                      <th scope="row" class="text-nowrap">Série 3</th>
+                      <td class="dado-numerico text-center">10</td>
+                      <td class="dado-numerico text-center">22,5</td>
+                      <td class="text-end">
+                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 3 de Tríceps na polia concluída">
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+              </div>
+            </div>
+
+          </li>
+
+        </ul>
+
+      </section>
+
+      <!-- AÇÕES DO TREINO: Pausar e Cancelar à esquerda, Finalizar à direita
+           (no celular, Finalizar fica em cima) -->
+      <div class="d-flex flex-column-reverse flex-sm-row justify-content-sm-between gap-2 mb-5 mb-md-0">
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-primary fw-semibold flex-fill">
+            <i class="bi bi-pause-fill me-1" aria-hidden="true"></i>Pausar
+          </button>
+          <a href="treinos.html" class="btn btn-outline-secondary flex-fill">Cancelar</a>
+        </div>
+        <button type="button" class="btn btn-primary fw-bold">
+          <i class="bi bi-flag-fill me-1" aria-hidden="true"></i>Finalizar treino
+        </button>
+      </div>
+
+    </form>
+
+  </main>
+
+  <!-- BOOTSTRAP JS (via npm) -->
+  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
