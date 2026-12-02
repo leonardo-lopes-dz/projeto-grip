@@ -93,7 +93,7 @@
         <h1 class="fw-bold mb-1">Meus exercícios</h1>
         <p class="fs-6 text-secondary">Exercícios salvos e biblioteca personalizada.</p>
       </section>
-      <button type="button" class="btn btn-primary btn-lg h-100 fw-bold py-4 col-md-4" data-bs-toggle="modal" data-bs-target="#modal-biblioteca-exercicios">+ Exercício</button>
+      <button type="button" id="btn-novo-exercicio" class="btn btn-primary btn-lg h-100 fw-bold py-4 col-md-4" data-bs-toggle="modal" data-bs-target="#modal-biblioteca-exercicios">+ Exercício</button>
     </div>
 
     <hr class="border-secondary">
@@ -120,8 +120,6 @@
             <option value="" selected>Todos os equipamentos</option>
             <option value="barra">Barra</option>
             <option value="halteres">Halteres</option>
-            <option value="maquina">Máquina</option>
-            <option value="cabo">Cabo / Polia</option>
             <option value="peso-corporal">Peso corporal</option>
           </select>
         </div>
@@ -145,125 +143,42 @@
     </section>
 
     <!-- SEÇÃO DE CARDS DE EXERCÍCIOS -->
-    <section class="row g-3 row-cols-1 row-cols-sm-2 row-cols-xl-3 mb-4">
-
-      <!-- CARD DE EXERCÍCIO -->
-      <div class="col">
-        <div class="card border-secondary h-100 overflow-hidden">
-
-          <img
-            src="https://res.cloudinary.com/ids4qzpd/image/upload/w_800,f_auto,q_auto/v1794088237/supino-reto.webp"
-            srcset="
-              https://res.cloudinary.com/ids4qzpd/image/upload/w_400,f_auto,q_auto/v1794088237/supino-reto.webp 400w,
-              https://res.cloudinary.com/ids4qzpd/image/upload/w_800,f_auto,q_auto/v1794088237/supino-reto.webp 800w,
-              https://res.cloudinary.com/ids4qzpd/image/upload/w_1200,f_auto,q_auto/v1794088237/supino-reto.webp 1200w"
-            sizes="(min-width: 1200px) 30vw, (min-width: 576px) 45vw, 100vw"
-            class="card-img-top card-img-exercicio" alt="Supino reto" loading="lazy">
-
-          <div class="card-body p-3 pb-">
-            <div class="d-flex justify-content-between align-items-start gap-2">
-              <h2 class="card-title fs-5 fw-bold mb-0">Supino reto</h2>
-
-              <div class="d-flex flex-shrink-0 gap-1">
-                <button type="button" class="btn btn-sm btn-icone btn-icone-excluir" aria-label="Excluir Supino reto">
-                  <i class="bi bi-trash" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn btn-sm btn-icone btn-icone-abrir" aria-label="Abrir Supino reto">
-                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <hr class="mx-3 my-0">
-
-          <div class="card-footer bg-transparent border-0 p-3 d-flex flex-wrap gap-2">
-            <span class="badge text-bg-secondary">Barra</span>
-            <span class="badge text-bg-primary">Peito</span>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- CARD DE EXERCÍCIO -->
-      <div class="col">
-        <div class="card border-secondary h-100 overflow-hidden">
-
-          <img
-            src="https://res.cloudinary.com/ids4qzpd/image/upload/w_800,f_auto,q_auto/v1794088239/remada-curvada.webp"
-            srcset="
-              https://res.cloudinary.com/ids4qzpd/image/upload/w_400,f_auto,q_auto/v1794088239/remada-curvada.webp 400w,
-              https://res.cloudinary.com/ids4qzpd/image/upload/w_800,f_auto,q_auto/v1794088239/remada-curvada.webp 800w,
-              https://res.cloudinary.com/ids4qzpd/image/upload/w_1200,f_auto,q_auto/v1794088239/remada-curvada.webp 1200w"
-            sizes="(min-width: 1200px) 30vw, (min-width: 576px) 45vw, 100vw"
-            class="card-img-top card-img-exercicio" alt="Remada curvada" loading="lazy">
-
-          <div class="card-body p-3 pb-2">
-            <div class="d-flex justify-content-between align-items-start gap-2">
-              <h2 class="card-title fs-5 fw-bold mb-0">Remada curvada</h2>
-
-              <div class="d-flex flex-shrink-0 gap-1">
-                <button type="button" class="btn btn-sm btn-icone btn-icone-excluir" aria-label="Excluir Remada curvada">
-                  <i class="bi bi-trash" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn btn-sm btn-icone btn-icone-abrir" aria-label="Abrir Remada curvada">
-                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <hr class="mx-3 my-0">
-
-          <div class="card-footer bg-transparent border-0 p-3 d-flex flex-wrap gap-2">
-            <span class="badge text-bg-secondary">Barra</span>
-            <span class="badge text-bg-primary">Costas</span>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- CARD DE EXERCÍCIO -->
-      <div class="col">
-        <div class="card border-secondary h-100 overflow-hidden">
-
-          <img
-            src="https://res.cloudinary.com/ids4qzpd/image/upload/w_800,f_auto,q_auto/v1794088237/rosca-biceps.webp"
-            srcset="
-              https://res.cloudinary.com/ids4qzpd/image/upload/w_400,f_auto,q_auto/v1794088237/rosca-biceps.webp 400w,
-              https://res.cloudinary.com/ids4qzpd/image/upload/w_800,f_auto,q_auto/v1794088237/rosca-biceps.webp 800w,
-              https://res.cloudinary.com/ids4qzpd/image/upload/w_1200,f_auto,q_auto/v1794088237/rosca-biceps.webp 1200w"
-            sizes="(min-width: 1200px) 30vw, (min-width: 576px) 45vw, 100vw"
-            class="card-img-top card-img-exercicio" alt="Rosca bíceps" loading="lazy">
-
-          <div class="card-body p-3 pb-2">
-            <div class="d-flex justify-content-between align-items-start gap-2">
-              <h2 class="card-title fs-5 fw-bold mb-0">Rosca bíceps</h2>
-
-              <div class="d-flex flex-shrink-0 gap-1">
-                <button type="button" class="btn btn-sm btn-icone btn-icone-excluir" aria-label="Excluir Rosca bíceps">
-                  <i class="bi bi-trash" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn btn-sm btn-icone btn-icone-abrir" aria-label="Abrir Rosca bíceps">
-                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <hr class="mx-3 my-0">
-
-          <div class="card-footer bg-transparent border-0 p-3 d-flex flex-wrap gap-2">
-            <span class="badge text-bg-secondary">Barra</span>
-            <span class="badge text-bg-primary">Bíceps</span>
-          </div>
-
-        </div>
-      </div>
-
+    <section id="lista-exercicios" class="row g-3 row-cols-1 row-cols-sm-2 row-cols-xl-3 mb-4">
+      <!-- Os cards são gerados por apps/exercicios.js com os exercícios salvos no JSON Server -->
     </section>
 
   </main>
+
+  <!-- MODAL: DETALHES DO EXERCÍCIO (preenchido por apps/exercicios.js ao clicar na seta do card) -->
+  <div class="modal fade" id="modal-detalhes-exercicio" tabindex="-1" aria-labelledby="detalhes-nome" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content overflow-hidden">
+
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold" id="detalhes-nome">Exercício</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+
+        <!-- Imagem do exercício (ou ícone, se não houver) -->
+        <div id="detalhes-imagem"></div>
+
+        <div class="modal-body">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span id="detalhes-equipamento" class="badge text-bg-secondary"></span>
+            <span id="detalhes-grupo" class="badge text-bg-primary"></span>
+          </div>
+
+          <h3 class="fs-6 fw-semibold mb-2">Como executar</h3>
+          <p id="detalhes-descricao" class="text-secondary mb-0"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: BIBLIOTECA DE EXERCÍCIOS -->
   <div class="modal fade" id="modal-biblioteca-exercicios" tabindex="-1" aria-labelledby="modal-biblioteca-exercicios-titulo" aria-hidden="true">
@@ -297,8 +212,6 @@
                 <option value="" selected>Todos os equipamentos</option>
                 <option value="barra">Barra</option>
                 <option value="halteres">Halteres</option>
-                <option value="maquina">Máquina</option>
-                <option value="cabo">Cabo / Polia</option>
                 <option value="peso-corporal">Peso corporal</option>
               </select>
             </div>
@@ -323,87 +236,16 @@
 
         <!-- LISTA DE EXERCÍCIOS -->
         <div class="modal-body p-0">
-          <ul class="list-group list-group-flush" id="lista-biblioteca">
+          <!-- Os itens são gerados por apps/exercicios.js com os exercícios da Wger -->
+          <ul class="list-group list-group-flush" id="lista-biblioteca"></ul>
 
-            <!-- ITEM DA LISTA -->
-            <li class="list-group-item p-0">
-              <div class="d-flex align-items-center gap-2 p-2">
-                <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start fw-semibold" data-bs-toggle="collapse" data-bs-target="#biblioteca-rosca-direta" aria-expanded="false" aria-controls="biblioteca-rosca-direta">
-                  <span>Rosca direta</span>
-                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn btn-primary btn-sm fw-bold flex-shrink-0" aria-label="Adicionar Rosca direta">
-                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Adicionar
-                </button>
-              </div>
-
-              <div class="collapse" id="biblioteca-rosca-direta" data-bs-parent="#lista-biblioteca">
-                <div class="px-3 pb-3">
-                  <p class="small text-secondary mb-2">
-                    Exercício de isolamento para o bíceps, feito em pé com a barra, mantendo os cotovelos junto ao corpo durante todo o movimento.
-                  </p>
-                  <div class="d-flex flex-wrap gap-2">
-                    <span class="badge text-bg-secondary">Barra</span>
-                    <span class="badge text-bg-primary">Bíceps</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <!-- ITEM DA LISTA -->
-            <li class="list-group-item p-0">
-              <div class="d-flex align-items-center gap-2 p-2">
-                <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start fw-semibold" data-bs-toggle="collapse" data-bs-target="#biblioteca-agachamento-livre" aria-expanded="false" aria-controls="biblioteca-agachamento-livre">
-                  <span>Agachamento livre</span>
-                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn btn-primary btn-sm fw-bold flex-shrink-0" aria-label="Adicionar Agachamento livre">
-                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Adicionar
-                </button>
-              </div>
-
-              <div class="collapse" id="biblioteca-agachamento-livre" data-bs-parent="#lista-biblioteca">
-                <div class="px-3 pb-3">
-                  <p class="small text-secondary mb-2">
-                    Movimento composto que trabalha quadríceps, glúteos e posteriores. Mantenha a coluna neutra e desça até uma altura confortável.
-                  </p>
-                  <div class="d-flex flex-wrap gap-2">
-                    <span class="badge text-bg-secondary">Barra</span>
-                    <span class="badge text-bg-primary">Pernas</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <!-- ITEM DA LISTA -->
-            <li class="list-group-item p-0">
-              <div class="d-flex align-items-center gap-2 p-2">
-                <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start fw-semibold" data-bs-toggle="collapse" data-bs-target="#biblioteca-flexao-de-braco" aria-expanded="false" aria-controls="biblioteca-flexao-de-braco">
-                  <span>Flexão de braço</span>
-                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn btn-primary btn-sm fw-bold flex-shrink-0" aria-label="Adicionar Flexão de braço">
-                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Adicionar
-                </button>
-              </div>
-
-              <div class="collapse" id="biblioteca-flexao-de-braco" data-bs-parent="#lista-biblioteca">
-                <div class="px-3 pb-3">
-                  <p class="small text-secondary mb-2">
-                    Exercício com o peso do corpo para peito, ombros e tríceps. Mantenha o corpo alinhado da cabeça aos calcanhares.
-                  </p>
-                  <div class="d-flex flex-wrap gap-2">
-                    <span class="badge text-bg-secondary">Peso corporal</span>
-                    <span class="badge text-bg-primary">Peito</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-          </ul>
+          <!-- Mensagens de "Carregando...", erro ou lista vazia -->
+          <div id="biblioteca-mensagem" class="p-3 text-secondary"></div>
         </div>
 
         <div class="modal-footer">
+          <!-- A Wger devolve os exercícios em páginas; este botão busca a próxima -->
+          <button type="button" id="biblioteca-carregar-mais" class="btn btn-outline-primary me-auto d-none">Carregar mais</button>
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
         </div>
 
@@ -413,5 +255,11 @@
 
   <!-- BOOTSTRAP JS (via npm) -->
   <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- jQuery -->
+  <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+
+  <!-- JS da página -->
+  <script src="../apps/exercicios.js"></script>
 </body>
 </html>

@@ -93,10 +93,10 @@
       <!-- ESQUERDA: Título da página -->
       <section class="col-12 col-md-7">
         <h1 class="fw-bold mb-1">Treino em andamento</h1>
-        <p class="fs-6 text-secondary mb-0">Treino A — Peito e Tríceps</p>
+        <p id="nome-treino" class="fs-6 text-secondary mb-0">Carregando...</p>
       </section>
 
-      <!-- DIREITA: Cronômetro e barra de progresso (valores fixos por enquanto) -->
+      <!-- DIREITA: Cronômetro e barra de progresso (atualizados por apps/treino-andamento.js) -->
       <div class="col-12 col-md-5">
         <div class="card border-secondary">
           <div class="card-body p-3">
@@ -105,17 +105,17 @@
               <span class="form-label mb-0 text-secondary">
                 <i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Tempo de treino
               </span>
-              <span class="dado-destaque" role="timer" aria-label="Tempo de treino: 12 minutos e 34 segundos">00:12:34</span>
+              <span id="cronometro" class="dado-destaque" role="timer" aria-label="Tempo de treino">00:00:00</span>
             </div>
 
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span class="form-label mb-0 text-secondary">Progresso</span>
-              <span class="dado-numerico small">33%</span>
+              <span id="progresso-porcentagem" class="dado-numerico small">0%</span>
             </div>
-            <div class="progress" role="progressbar" aria-label="Progresso do treino" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100">
-              <div class="progress-bar" style="width: 33%"></div>
+            <div id="progresso-barra" class="progress" role="progressbar" aria-label="Progresso do treino" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: 0%"></div>
             </div>
-            <p class="small text-secondary mt-2 mb-0">2 de 6 séries concluídas</p>
+            <p id="progresso-series" class="small text-secondary mt-2 mb-0">0 de 0 séries concluídas</p>
 
           </div>
         </div>
@@ -132,135 +132,8 @@
 
         <h2 class="fs-4 fw-semibold mb-3">Exercícios</h2>
 
-        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
-
-          <!-- EXERCÍCIO DO TREINO -->
-          <li class="card border-secondary">
-
-            <div class="d-flex align-items-center gap-2 p-2">
-              <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start" data-bs-toggle="collapse" data-bs-target="#execucao-exercicio-1" aria-expanded="true" aria-controls="execucao-exercicio-1">
-                <span>
-                  <span class="d-block fw-bold">Supino reto</span>
-                  <span class="d-block small text-secondary">2 de 3 séries concluídas</span>
-                </span>
-                <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button>
-            </div>
-
-            <div class="collapse show" id="execucao-exercicio-1">
-              <div class="px-3 pb-3">
-
-                <table class="table align-middle tabela-series mb-0" style="--bs-table-cell-padding-y: 1rem;">
-                  <thead>
-                    <tr>
-                      <th scope="col" class="small text-secondary fw-semibold w-25">Série</th>
-                      <th scope="col" class="small text-secondary fw-semibold w-25 text-center">Reps</th>
-                      <th scope="col" class="small text-secondary fw-semibold w-25 text-center">Carga (kg)</th>
-                      <th scope="col" class="small text-secondary fw-semibold w-25 text-end">
-                        <i class="bi bi-check2-square" aria-hidden="true"></i><span class="visually-hidden">Concluída</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <!-- Cada <tr> é uma série. Reps e carga são só leitura (vêm do treino cadastrado);
-                       o único campo que o usuário mexe aqui é o checkbox de concluída.
-                       Os data-* guardam os valores brutos para o JavaScript usar depois. -->
-                  <tbody>
-                    <tr data-serie="1" data-reps="10" data-carga="40">
-                      <th scope="row" class="text-nowrap">Série 1</th>
-                      <td class="dado-numerico text-center">10</td>
-                      <td class="dado-numerico text-center">40</td>
-                      <td class="text-end">
-                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 1 de Supino reto concluída" checked>
-                      </td>
-                    </tr>
-                    <tr data-serie="2" data-reps="10" data-carga="40">
-                      <th scope="row" class="text-nowrap">Série 2</th>
-                      <td class="dado-numerico text-center">10</td>
-                      <td class="dado-numerico text-center">40</td>
-                      <td class="text-end">
-                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 2 de Supino reto concluída" checked>
-                      </td>
-                    </tr>
-                    <tr data-serie="3" data-reps="8" data-carga="42.5">
-                      <th scope="row" class="text-nowrap">Série 3</th>
-                      <td class="dado-numerico text-center">8</td>
-                      <td class="dado-numerico text-center">42,5</td>
-                      <td class="text-end">
-                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 3 de Supino reto concluída">
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-
-              </div>
-            </div>
-
-          </li>
-
-          <!-- EXERCÍCIO DO TREINO -->
-          <li class="card border-secondary">
-
-            <div class="d-flex align-items-center gap-2 p-2">
-              <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start" data-bs-toggle="collapse" data-bs-target="#execucao-exercicio-2" aria-expanded="false" aria-controls="execucao-exercicio-2">
-                <span>
-                  <span class="d-block fw-bold">Tríceps na polia</span>
-                  <span class="d-block small text-secondary">0 de 3 séries concluídas</span>
-                </span>
-                <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button>
-            </div>
-
-            <div class="collapse" id="execucao-exercicio-2">
-              <div class="px-3 pb-3">
-
-                <table class="table align-middle tabela-series mb-0" style="--bs-table-cell-padding-y: 1rem;">
-                  <thead>
-                    <tr>
-                      <th scope="col" class="small text-secondary fw-semibold w-25">Série</th>
-                      <th scope="col" class="small text-secondary fw-semibold w-25 text-center">Reps</th>
-                      <th scope="col" class="small text-secondary fw-semibold w-25 text-center">Carga (kg)</th>
-                      <th scope="col" class="small text-secondary fw-semibold w-25 text-end">
-                        <i class="bi bi-check2-square" aria-hidden="true"></i><span class="visually-hidden">Concluída</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <!-- Cada <tr> é uma série. Reps e carga são só leitura (vêm do treino cadastrado);
-                       o único campo que o usuário mexe aqui é o checkbox de concluída.
-                       Os data-* guardam os valores brutos para o JavaScript usar depois. -->
-                  <tbody>
-                    <tr data-serie="1" data-reps="12" data-carga="20">
-                      <th scope="row" class="text-nowrap">Série 1</th>
-                      <td class="dado-numerico text-center">12</td>
-                      <td class="dado-numerico text-center">20</td>
-                      <td class="text-end">
-                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 1 de Tríceps na polia concluída">
-                      </td>
-                    </tr>
-                    <tr data-serie="2" data-reps="12" data-carga="20">
-                      <th scope="row" class="text-nowrap">Série 2</th>
-                      <td class="dado-numerico text-center">12</td>
-                      <td class="dado-numerico text-center">20</td>
-                      <td class="text-end">
-                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 2 de Tríceps na polia concluída">
-                      </td>
-                    </tr>
-                    <tr data-serie="3" data-reps="10" data-carga="22.5">
-                      <th scope="row" class="text-nowrap">Série 3</th>
-                      <td class="dado-numerico text-center">10</td>
-                      <td class="dado-numerico text-center">22,5</td>
-                      <td class="text-end">
-                        <input type="checkbox" class="form-check-input fs-2 m-0" aria-label="Série 3 de Tríceps na polia concluída">
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-
-              </div>
-            </div>
-
-          </li>
-
-        </ul>
+        <!-- Os exercícios e séries são gerados por apps/treino-andamento.js -->
+        <ul id="lista-execucao" class="list-unstyled d-flex flex-column gap-3 mb-0"></ul>
 
       </section>
 
@@ -268,12 +141,12 @@
            (no celular, Finalizar fica em cima) -->
       <div class="d-flex flex-column-reverse flex-sm-row justify-content-sm-between gap-2 mb-5 mb-md-0">
         <div class="d-flex gap-2">
-          <button type="button" class="btn btn-outline-primary fw-semibold flex-fill">
+          <button type="button" id="btn-pausar" class="btn btn-outline-primary fw-semibold flex-fill">
             <i class="bi bi-pause-fill me-1" aria-hidden="true"></i>Pausar
           </button>
           <a href="treinos.html" class="btn btn-outline-secondary flex-fill">Cancelar</a>
         </div>
-        <button type="button" class="btn btn-primary fw-bold">
+        <button type="button" id="btn-finalizar" class="btn btn-primary fw-bold">
           <i class="bi bi-flag-fill me-1" aria-hidden="true"></i>Finalizar treino
         </button>
       </div>
@@ -282,7 +155,48 @@
 
   </main>
 
+  <!-- MODAL: TREINO FINALIZADO (preenchido por apps/treino-andamento.js)
+       data-bs-backdrop="static": não fecha clicando fora; só pelo botão -->
+  <div class="modal fade" id="modal-treino-finalizado" tabindex="-1" data-bs-backdrop="static" aria-labelledby="finalizado-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-body p-4 text-center">
+          <i class="bi bi-trophy-fill fs-1 text-primary" aria-hidden="true"></i>
+          <h2 class="fs-4 fw-bold mt-2 mb-1" id="finalizado-titulo">Você concluiu um treino!</h2>
+          <p id="finalizado-nome" class="text-secondary mb-4"></p>
+
+          <div class="row g-3">
+            <div class="col-4">
+              <p class="small text-secondary mb-1">Séries</p>
+              <p id="finalizado-series" class="dado-destaque mb-0"></p>
+            </div>
+            <div class="col-4">
+              <p class="small text-secondary mb-1">Progresso</p>
+              <p id="finalizado-porcentagem" class="dado-destaque mb-0"></p>
+            </div>
+            <div class="col-4">
+              <p class="small text-secondary mb-1">Tempo</p>
+              <p id="finalizado-tempo" class="dado-destaque mb-0"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <a href="treinos.html" class="btn btn-primary fw-bold w-100">Voltar para meus treinos</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <!-- BOOTSTRAP JS (via npm) -->
   <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- jQuery -->
+  <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+
+  <!-- JS da página -->
+  <script src="../apps/treino-andamento.js"></script>
 </body>
 </html>

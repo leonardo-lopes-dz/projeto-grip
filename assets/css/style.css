@@ -86,6 +86,13 @@
   --bs-danger-bg-subtle: rgba(var(--grip-error-rgb), 0.12);
   --bs-danger-text-emphasis: var(--grip-error);
 
+  /* Sucesso (mensagem de perfil salvo) no verde-limão do GRIP */
+  --bs-success: var(--grip-primary);
+  --bs-success-rgb: var(--grip-primary-rgb);
+  --bs-success-bg-subtle: rgba(var(--grip-primary-rgb), 0.12);
+  --bs-success-border-subtle: rgba(var(--grip-primary-rgb), 0.4);
+  --bs-success-text-emphasis: var(--grip-primary);
+
   --bs-link-color: var(--grip-primary);
   --bs-link-color-rgb: var(--grip-primary-rgb);
   --bs-link-hover-color: var(--grip-primary-dark);
@@ -538,7 +545,7 @@ nav.fixed-bottom {
 }
 
 /* ----------------------------------------------------------
-   11. BARRA DE PROGRESSO (ainda não usada nas telas)
+   11. BARRA DE PROGRESSO (treino em andamento)
    ---------------------------------------------------------- */
 .progress {
   --bs-progress-height: 0.375rem;

@@ -89,7 +89,7 @@
 
     <!-- SEÇÃO DE SAUDAÇÃO -->
     <section>
-      <h1 class="fw-bold mb-1">Novo treino</h1>
+      <h1 id="titulo-pagina" class="fw-bold mb-1">Novo treino</h1>
       <p class="fs-6 text-secondary">Defina o título, a descrição e os exercícios do treino.</p>
     </section>
 
@@ -103,7 +103,7 @@
         <!-- Título -->
         <div class="mb-3">
           <label for="treino-titulo" class="form-label fw-semibold">Título do treino</label>
-          <input type="text" id="treino-titulo" class="form-control" placeholder="Ex.: Treino A — Peito e Tríceps" required>
+          <input type="text" id="treino-titulo" class="form-control" placeholder="Ex.: Treino A — Peito e Tríceps" minlength="3" maxlength="60" required>
         </div>
 
         <!-- Descrição (opcional) -->
@@ -112,6 +112,21 @@
             Descrição <span class="text-secondary fw-normal">(opcional)</span>
           </label>
           <textarea id="treino-descricao" class="form-control" rows="3" placeholder="Ex.: Foco em força e hipertrofia com carga progressiva."></textarea>
+        </div>
+
+        <!-- Foto de capa do treino (o valor é o caminho da imagem no Cloudinary) -->
+        <div class="mt-3">
+          <label for="treino-foto" class="form-label fw-semibold">Foto do treino</label>
+          <select id="treino-foto" class="form-select">
+            <option value="v1794088237/treino-triceps.webp" selected>Peito e Tríceps</option>
+            <option value="v1794088239/treino-costas.webp">Costas e Bíceps</option>
+            <option value="v1794088253/treino-perna.webp">Pernas</option>
+          </select>
+
+          <!-- Prévia da foto escolhida (trocada por apps/treino.js) -->
+          <img id="treino-foto-previa"
+            src="https://res.cloudinary.com/ids4qzpd/image/upload/w_800,f_auto,q_auto/v1794088237/treino-triceps.webp"
+            class="card-img-exercicio w-100 rounded mt-2" alt="Prévia da foto do treino">
         </div>
       </section>
 
@@ -125,140 +140,15 @@
           </button>
         </div>
 
-        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
-
-          <!-- EXERCÍCIO DO TREINO -->
-          <li class="card border-secondary">
-
-            <div class="d-flex align-items-center gap-2 p-2">
-              <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start" data-bs-toggle="collapse" data-bs-target="#treino-exercicio-1" aria-expanded="false" aria-controls="treino-exercicio-1">
-                <span>
-                  <span class="d-block fw-bold">Supino reto</span>
-                  <span class="d-block small text-secondary">1 série</span>
-                </span>
-                <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button>
-              <button type="button" class="btn btn-sm btn-icone btn-icone-excluir flex-shrink-0" aria-label="Remover Supino reto do treino">
-                <i class="bi bi-trash" aria-hidden="true"></i>
-              </button>
-            </div>
-
-            <div class="collapse" id="treino-exercicio-1">
-              <div class="px-3 pb-3">
-
-                <table class="table table-sm align-middle tabela-series mb-2">
-                  <colgroup>
-                    <col class="tabela-col-serie">
-                    <col>
-                    <col>
-                    <col class="tabela-col-acao">
-                  </colgroup>
-                  <thead>
-                    <tr>
-                      <th scope="col" class="small text-secondary fw-semibold">Série</th>
-                      <th scope="col" class="small text-secondary fw-semibold">Reps</th>
-                      <th scope="col" class="small text-secondary fw-semibold">Carga (kg)</th>
-                      <th scope="col"><span class="visually-hidden">Excluir</span></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row" class="text-nowrap">Série 1</th>
-                      <td><input type="number" class="form-control form-control-sm" value="8" min="1" inputmode="numeric" aria-label="Repetições da série 1 de Supino reto"></td>
-                      <td><input type="number" class="form-control form-control-sm" value="10" min="0" step="0.5" inputmode="decimal" aria-label="Carga em kg da série 1 de Supino reto"></td>
-                      <td class="text-end">
-                        <button type="button" class="btn btn-sm btn-icone btn-icone-excluir" aria-label="Excluir série 1 de Supino reto">
-                          <i class="bi bi-trash" aria-hidden="true"></i>
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-
-                <button type="button" class="btn btn-outline-primary btn-sm fw-bold" aria-label="Adicionar série em Supino reto">
-                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Adicionar série
-                </button>
-
-              </div>
-            </div>
-
-          </li>
-
-          <!-- EXERCÍCIO DO TREINO -->
-          <li class="card border-secondary">
-
-            <div class="d-flex align-items-center gap-2 p-2">
-              <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start" data-bs-toggle="collapse" data-bs-target="#treino-exercicio-2" aria-expanded="false" aria-controls="treino-exercicio-2">
-                <span>
-                  <span class="d-block fw-bold">Remada curvada</span>
-                  <span class="d-block small text-secondary">2 séries</span>
-                </span>
-                <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button>
-              <button type="button" class="btn btn-sm btn-icone btn-icone-excluir flex-shrink-0" aria-label="Remover Remada curvada do treino">
-                <i class="bi bi-trash" aria-hidden="true"></i>
-              </button>
-            </div>
-
-            <div class="collapse" id="treino-exercicio-2">
-              <div class="px-3 pb-3">
-
-                <table class="table table-sm align-middle tabela-series mb-2">
-                  <colgroup>
-                    <col class="tabela-col-serie">
-                    <col>
-                    <col>
-                    <col class="tabela-col-acao">
-                  </colgroup>
-                  <thead>
-                    <tr>
-                      <th scope="col" class="small text-secondary fw-semibold">Série</th>
-                      <th scope="col" class="small text-secondary fw-semibold">Reps</th>
-                      <th scope="col" class="small text-secondary fw-semibold">Carga (kg)</th>
-                      <th scope="col"><span class="visually-hidden">Excluir</span></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row" class="text-nowrap">Série 1</th>
-                      <td><input type="number" class="form-control form-control-sm" value="10" min="1" inputmode="numeric" aria-label="Repetições da série 1 de Remada curvada"></td>
-                      <td><input type="number" class="form-control form-control-sm" value="15" min="0" step="0.5" inputmode="decimal" aria-label="Carga em kg da série 1 de Remada curvada"></td>
-                      <td class="text-end">
-                        <button type="button" class="btn btn-sm btn-icone btn-icone-excluir" aria-label="Excluir série 1 de Remada curvada">
-                          <i class="bi bi-trash" aria-hidden="true"></i>
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row" class="text-nowrap">Série 2</th>
-                      <td><input type="number" class="form-control form-control-sm" value="10" min="1" inputmode="numeric" aria-label="Repetições da série 2 de Remada curvada"></td>
-                      <td><input type="number" class="form-control form-control-sm" value="15" min="0" step="0.5" inputmode="decimal" aria-label="Carga em kg da série 2 de Remada curvada"></td>
-                      <td class="text-end">
-                        <button type="button" class="btn btn-sm btn-icone btn-icone-excluir" aria-label="Excluir série 2 de Remada curvada">
-                          <i class="bi bi-trash" aria-hidden="true"></i>
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-
-                <button type="button" class="btn btn-outline-primary btn-sm fw-bold" aria-label="Adicionar série em Remada curvada">
-                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Adicionar série
-                </button>
-
-              </div>
-            </div>
-
-          </li>
-
-        </ul>
+        <!-- Os exercícios do treino são gerados por apps/treino.js -->
+        <ul id="lista-treino" class="list-unstyled d-flex flex-column gap-3 mb-0"></ul>
 
       </section>
 
       <!-- AÇÕES DO FORMULÁRIO -->
       <div class="acoes-form mb-5 mb-md-0">
         <a href="treinos.html" class="btn btn-outline-secondary">Cancelar</a>
-        <button type="button" class="btn btn-primary fw-bold">Criar treino</button>
+        <button type="submit" id="btn-salvar-treino" class="btn btn-primary fw-bold">Criar treino</button>
       </div>
 
     </form>
@@ -297,8 +187,6 @@
                 <option value="" selected>Todos os equipamentos</option>
                 <option value="barra">Barra</option>
                 <option value="halteres">Halteres</option>
-                <option value="maquina">Máquina</option>
-                <option value="cabo">Cabo / Polia</option>
                 <option value="peso-corporal">Peso corporal</option>
               </select>
             </div>
@@ -323,51 +211,11 @@
 
         <!-- LISTA DE EXERCÍCIOS CADASTRADOS -->
         <div class="modal-body p-0">
-          <ul class="list-group list-group-flush">
+          <!-- Os itens são gerados por apps/treino.js com os exercícios salvos no JSON Server -->
+          <ul id="lista-modal-exercicios" class="list-group list-group-flush"></ul>
 
-            <!-- ITEM DA LISTA -->
-            <li class="list-group-item d-flex align-items-center justify-content-between gap-3 p-3">
-              <div>
-                <span class="d-block fw-semibold">Supino reto</span>
-                <div class="d-flex flex-wrap gap-1 mt-1">
-                  <span class="badge text-bg-secondary">Barra</span>
-                  <span class="badge text-bg-primary">Peito</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm fw-bold flex-shrink-0" aria-label="Adicionar Supino reto ao treino">
-                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Adicionar
-              </button>
-            </li>
-
-            <!-- ITEM DA LISTA -->
-            <li class="list-group-item d-flex align-items-center justify-content-between gap-3 p-3">
-              <div>
-                <span class="d-block fw-semibold">Remada curvada</span>
-                <div class="d-flex flex-wrap gap-1 mt-1">
-                  <span class="badge text-bg-secondary">Barra</span>
-                  <span class="badge text-bg-primary">Costas</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm fw-bold flex-shrink-0" aria-label="Adicionar Remada curvada ao treino">
-                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Adicionar
-              </button>
-            </li>
-
-            <!-- ITEM DA LISTA -->
-            <li class="list-group-item d-flex align-items-center justify-content-between gap-3 p-3">
-              <div>
-                <span class="d-block fw-semibold">Rosca bíceps</span>
-                <div class="d-flex flex-wrap gap-1 mt-1">
-                  <span class="badge text-bg-secondary">Halteres</span>
-                  <span class="badge text-bg-primary">Bíceps</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm fw-bold flex-shrink-0" aria-label="Adicionar Rosca bíceps ao treino">
-                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Adicionar
-              </button>
-            </li>
-
-          </ul>
+          <!-- Mensagens de "Carregando...", erro ou lista vazia -->
+          <div id="modal-mensagem" class="p-3 text-secondary"></div>
         </div>
 
         <div class="modal-footer">
@@ -380,5 +228,11 @@
 
   <!-- BOOTSTRAP JS (via npm) -->
   <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- jQuery -->
+  <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+
+  <!-- JS da página -->
+  <script src="../apps/treino.js"></script>
 </body>
 </html>
