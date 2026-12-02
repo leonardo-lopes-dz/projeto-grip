@@ -1,27 +1,10 @@
 // =========================================================
 // EXERCÍCIOS — busca na Wger, salva e lista no JSON Server
+// (usa API_URL, GRUPOS, filtrarExercicios... do comum.js)
 // =========================================================
 
-// Endereços das APIs
-const API_URL = 'http://localhost:3000';     // JSON Server (rodar: npx json-server db.json)
-const WGER_URL = 'https://wger.de/api/v2';   // API pública Wger
-
-// Nomes exibidos para cada valor dos <select>
-const GRUPOS = {
-  peito: 'Peito',
-  costas: 'Costas',
-  ombros: 'Ombros',
-  biceps: 'Bíceps',
-  triceps: 'Tríceps',
-  pernas: 'Pernas',
-  abdomen: 'Abdômen'
-};
-
-const EQUIPAMENTOS = {
-  barra: 'Barra',
-  halteres: 'Halteres',
-  'peso-corporal': 'Peso corporal'
-};
+// API pública Wger
+const WGER_URL = 'https://wger.de/api/v2';
 
 // Filtros da Wger para cada valor dos <select>
 // (a Wger junta bíceps e tríceps em "Arms", então esses dois usam o músculo)
@@ -41,10 +24,17 @@ const EQUIPAMENTOS_WGER = {
   'peso-corporal': 'equipment=7'
 };
 
+// Bloco com ícone, usado no lugar da foto
+const ICONE_EXERCICIO = `
+  <div class="card-img-top card-img-exercicio d-flex align-items-center justify-content-center bg-body-tertiary">
+    <i class="bi bi-lightning-charge-fill fs-1 text-primary" aria-hidden="true"></i>
+  </div>`;
+
 // Dados carregados
-let exerciciosSalvos = [];   // vindos do JSON Server
-let exerciciosWger = [];     // vindos da Wger, já convertidos
+let exerciciosSalvos = [];    // vindos do JSON Server
+let exerciciosWger = [];      // vindos da Wger, já convertidos
 let proximaPaginaWger = null; // endereço da próxima página da Wger
+let wgerConsultada = false;   // a Wger já respondeu alguma vez?
 
 // =========================================================
 // 1. EXERCÍCIOS SALVOS (JSON Server)
@@ -74,21 +64,17 @@ async function carregarExercicios() {
 function renderizarCards() {
   const lista = document.querySelector('#lista-exercicios');
 
-  const busca = document.querySelector('#busca-exercicio').value.toLowerCase();
-  const equipamento = document.querySelector('#filtro-equipamento').value;
-  const grupo = document.querySelector('#filtro-grupo').value;
-
-  const filtrados = exerciciosSalvos.filter(function (exercicio) {
-    const passaBusca = exercicio.nome.toLowerCase().includes(busca);
-    const passaEquipamento = equipamento === '' || exercicio.equipamento === EQUIPAMENTOS[equipamento];
-    const passaGrupo = grupo === '' || exercicio.grupoMuscular === GRUPOS[grupo];
-    return passaBusca && passaEquipamento && passaGrupo;
-  });
-
   if (exerciciosSalvos.length === 0) {
     lista.innerHTML = '<p class="col-12 text-secondary">Você ainda não tem exercícios. Clique em "+ Exercício" para adicionar.</p>';
     return;
   }
+
+  const filtrados = filtrarExercicios(
+    exerciciosSalvos,
+    document.querySelector('#busca-exercicio').value,
+    document.querySelector('#filtro-equipamento').value,
+    document.querySelector('#filtro-grupo').value
+  );
 
   if (filtrados.length === 0) {
     lista.innerHTML = '<p class="col-12 text-secondary">Nenhum exercício encontrado com esses filtros.</p>';
@@ -97,14 +83,12 @@ function renderizarCards() {
 
   let html = '';
   filtrados.forEach(function (exercicio) {
-    // o card sempre mostra o ícone; a imagem aparece só nos detalhes (seta do card)
+    // o card mostra o ícone; a foto aparece só nos detalhes (seta do card)
     html += `
       <div class="col">
         <div class="card border-secondary h-100 overflow-hidden">
 
-          <div class="card-img-top card-img-exercicio d-flex align-items-center justify-content-center bg-body-tertiary">
-            <i class="bi bi-lightning-charge-fill fs-1 text-primary" aria-hidden="true"></i>
-          </div>
+          ${ICONE_EXERCICIO}
 
           <div class="card-body p-3 pb-2">
             <div class="d-flex justify-content-between align-items-start gap-2">
@@ -138,7 +122,7 @@ function renderizarCards() {
 }
 
 // Preenche o modal de detalhes com os dados do exercício
-// (o modal é aberto pelo próprio Bootstrap, pelo data-bs-toggle do botão)
+// (quem abre o modal é o Bootstrap, pelo data-bs-toggle do botão)
 function mostrarDetalhes(id) {
   const exercicio = exerciciosSalvos.find(item => item.id === id);
 
@@ -147,14 +131,9 @@ function mostrarDetalhes(id) {
   document.querySelector('#detalhes-grupo').textContent = exercicio.grupoMuscular;
   document.querySelector('#detalhes-descricao').textContent = exercicio.descricao || 'Este exercício não tem descrição.';
 
-  // com imagem: mostra a foto; sem imagem: mostra um ícone no lugar
-  let imagem = `
-    <div class="card-img-exercicio d-flex align-items-center justify-content-center bg-body-tertiary">
-      <i class="bi bi-fire fs-1 text-secondary" aria-hidden="true"></i>
-    </div>`;
-
+  // object-fit: contain mostra a foto inteira, sem cortar
+  let imagem = ICONE_EXERCICIO;
   if (exercicio.imagem) {
-    // object-fit: contain mostra a imagem inteira, sem cortar
     imagem = `<img src="${exercicio.imagem}" alt="${exercicio.nome}" style="width: 100%; max-height: 320px; object-fit: contain; background: #fff;">`;
   }
 
@@ -178,10 +157,10 @@ async function excluirExercicio(id) {
       throw new Error(`Erro do servidor: ${resposta.status}`);
     }
 
-    // tira da lista local e redesenha
+    // tira da lista local e redesenha (o "Adicionar" do modal volta a ficar disponível)
     exerciciosSalvos = exerciciosSalvos.filter(item => item.id !== id);
     renderizarCards();
-    renderizarBiblioteca(); // o botão "Adicionar" volta a ficar disponível
+    renderizarBiblioteca();
   } catch (erro) {
     alert('Não foi possível excluir o exercício. Verifique se o JSON Server está rodando.');
     console.error(erro);
@@ -204,9 +183,7 @@ function converterExercicioWger(exercicioWger) {
   }
 
   // grupo muscular a partir da categoria da Wger
-  const idsMusculos = exercicioWger.muscles.map(musculo => musculo.id);
   let grupoMuscular;
-
   switch (exercicioWger.category.id) {
     case 11: grupoMuscular = 'Peito'; break;
     case 12: grupoMuscular = 'Costas'; break;
@@ -215,14 +192,14 @@ function converterExercicioWger(exercicioWger) {
     case 14: grupoMuscular = 'Pernas'; break;
     case 10: grupoMuscular = 'Abdômen'; break;
     case 8:
-      // "Arms": se trabalha o tríceps, é Tríceps; senão, Bíceps
-      grupoMuscular = idsMusculos.includes(5) ? 'Tríceps' : 'Bíceps';
+      // "Arms": se trabalha o tríceps (músculo 5), é Tríceps; senão, Bíceps
+      grupoMuscular = exercicioWger.muscles.some(musculo => musculo.id === 5) ? 'Tríceps' : 'Bíceps';
       break;
     default:
       grupoMuscular = exercicioWger.category.name; // ex.: Cardio
   }
 
-  // equipamento a partir do primeiro equipamento da Wger
+  // equipamento a partir dos equipamentos da Wger
   const idsEquipamentos = exercicioWger.equipment.map(item => item.id);
   let equipamento = 'Outro';
 
@@ -234,7 +211,7 @@ function converterExercicioWger(exercicioWger) {
     equipamento = 'Halteres';
   }
 
-  // imagem principal (se houver)
+  // foto principal (se houver)
   const imagemPrincipal = exercicioWger.images.find(img => img.is_main) || exercicioWger.images[0];
 
   return {
@@ -248,12 +225,13 @@ function converterExercicioWger(exercicioWger) {
   };
 }
 
-// GET na Wger. novaBusca = true recomeça do zero (filtros mudaram)
+// GET na Wger. novaBusca = true recomeça do zero (filtros mudaram);
+// false busca a próxima página
 async function buscarExerciciosWger(novaBusca) {
   const mensagem = document.querySelector('#biblioteca-mensagem');
   const btnCarregarMais = document.querySelector('#biblioteca-carregar-mais');
 
-  let url;
+  let url = proximaPaginaWger;
 
   if (novaBusca) {
     const grupo = document.querySelector('#biblioteca-grupo').value;
@@ -270,8 +248,6 @@ async function buscarExerciciosWger(novaBusca) {
 
     exerciciosWger = [];
     document.querySelector('#lista-biblioteca').innerHTML = '';
-  } else {
-    url = proximaPaginaWger;
   }
 
   mensagem.textContent = 'Carregando...';
@@ -295,6 +271,7 @@ async function buscarExerciciosWger(novaBusca) {
 
     // se existir próxima página, mostra o botão "Carregar mais"
     proximaPaginaWger = dados.next;
+    wgerConsultada = true;
     if (proximaPaginaWger) {
       btnCarregarMais.classList.remove('d-none');
     }
@@ -308,6 +285,11 @@ async function buscarExerciciosWger(novaBusca) {
 
 // Monta a lista do modal, aplicando a busca por nome
 function renderizarBiblioteca() {
+  // a Wger ainda não foi consultada (modal nunca aberto): nada a mostrar
+  if (!wgerConsultada) {
+    return;
+  }
+
   const lista = document.querySelector('#lista-biblioteca');
   const mensagem = document.querySelector('#biblioteca-mensagem');
   const busca = document.querySelector('#biblioteca-busca').value.toLowerCase();
@@ -382,47 +364,39 @@ async function adicionarExercicio(wgerId) {
       throw new Error(`Erro do servidor: ${resposta.status}`);
     }
 
-    const exercicioSalvo = await resposta.json();
-
-    // adiciona na lista local e redesenha as duas listas
-    exerciciosSalvos.push(exercicioSalvo);
+    exerciciosSalvos.push(await resposta.json());
     renderizarCards();
-    renderizarBiblioteca();
   } catch (erro) {
     alert('Não foi possível salvar o exercício. Verifique se o JSON Server está rodando.');
     console.error(erro);
   }
+
+  // redesenha o modal: vira "Adicionado" (deu certo) ou o botão volta (deu erro)
+  renderizarBiblioteca();
 }
 
 // =========================================================
 // 3. EVENTOS
 // =========================================================
 $(document).ready(function () {
-  // carrega os exercícios salvos ao abrir a página
   carregarExercicios();
-
-  // impede que o Enter nos campos de busca recarregue a página
-  $('form[role="search"]').on('submit', function (event) {
-    event.preventDefault();
-  });
 
   // filtros da página
   $('#busca-exercicio').on('input', renderizarCards);
   $('#filtro-equipamento, #filtro-grupo').on('change', renderizarCards);
 
-  // abre o modal: busca na Wger só na primeira vez
+  // abre o modal: busca na Wger só na primeira vez (ou se a anterior deu erro)
   $('#btn-novo-exercicio').on('click', function () {
-    if (exerciciosWger.length === 0) {
+    if (!wgerConsultada) {
       buscarExerciciosWger(true);
     }
   });
 
-  // filtros do modal: grupo e equipamento buscam de novo na Wger
+  // filtros do modal: grupo e equipamento buscam de novo na Wger;
+  // a busca por nome só filtra o que já foi carregado
   $('#biblioteca-grupo, #biblioteca-equipamento').on('change', function () {
     buscarExerciciosWger(true);
   });
-
-  // busca por nome: filtra o que já foi carregado
   $('#biblioteca-busca').on('input', renderizarBiblioteca);
 
   // próxima página da Wger
@@ -434,9 +408,8 @@ $(document).ready(function () {
   // Por isso o evento fica na lista (que já existe) e o jQuery repassa
   // o clique para o botão certo (delegação de eventos).
   $('#lista-biblioteca').on('click', '.btn-adicionar', function () {
-    const wgerId = Number($(this).data('wger-id'));
     $(this).prop('disabled', true); // evita clique duplo
-    adicionarExercicio(wgerId);
+    adicionarExercicio(Number($(this).data('wger-id')));
   });
 
   $('#lista-exercicios').on('click', '.btn-icone-excluir', function () {

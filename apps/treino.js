@@ -1,29 +1,7 @@
 // =========================================================
-// NOVO TREINO — escolhe exercícios salvos, define séries e salva
+// NOVO / EDITAR TREINO — escolhe exercícios salvos, define séries e salva
+// (usa API_URL, filtrarExercicios, fotoCloudinary... do comum.js)
 // =========================================================
-
-// Endereço do JSON Server (rodar: npx json-server db.json)
-const API_URL = 'http://localhost:3000';
-
-// Endereço base das fotos no Cloudinary (w_800 = largura de 800px)
-const CLOUDINARY_URL = 'https://res.cloudinary.com/ids4qzpd/image/upload/w_800,f_auto,q_auto/';
-
-// Nomes exibidos para cada valor dos <select>
-const GRUPOS = {
-  peito: 'Peito',
-  costas: 'Costas',
-  ombros: 'Ombros',
-  biceps: 'Bíceps',
-  triceps: 'Tríceps',
-  pernas: 'Pernas',
-  abdomen: 'Abdômen'
-};
-
-const EQUIPAMENTOS = {
-  barra: 'Barra',
-  halteres: 'Halteres',
-  'peso-corporal': 'Peso corporal'
-};
 
 // Dados da página
 let exerciciosSalvos = [];   // todos os exercícios do JSON Server (para o modal)
@@ -32,8 +10,7 @@ let exerciciosDoTreino = []; // exercícios escolhidos para este treino, com as 
 // Editar ou criar?
 // Se o endereço for treino.html?id=abc, estamos editando o treino "abc".
 // O URLSearchParams lê os parâmetros que vêm depois do "?" no endereço.
-const parametros = new URLSearchParams(window.location.search);
-const idTreino = parametros.get('id'); // null quando é um treino novo
+const idTreino = new URLSearchParams(window.location.search).get('id'); // null = treino novo
 
 // =========================================================
 // 1. VALIDAÇÃO DO TÍTULO (mensagem personalizada)
@@ -92,7 +69,7 @@ async function carregarTreino(id) {
 // Mostra a prévia da foto escolhida no <select>
 function atualizarPrevia() {
   const caminho = document.querySelector('#treino-foto').value;
-  document.querySelector('#treino-foto-previa').src = CLOUDINARY_URL + caminho;
+  document.querySelector('#treino-foto-previa').src = fotoCloudinary(caminho, 800);
 }
 
 // =========================================================
@@ -122,22 +99,18 @@ function renderizarModal() {
   const lista = document.querySelector('#lista-modal-exercicios');
   const mensagem = document.querySelector('#modal-mensagem');
 
-  const busca = document.querySelector('#modal-busca').value.toLowerCase();
-  const equipamento = document.querySelector('#modal-equipamento').value;
-  const grupo = document.querySelector('#modal-grupo').value;
-
-  const filtrados = exerciciosSalvos.filter(function (exercicio) {
-    const passaBusca = exercicio.nome.toLowerCase().includes(busca);
-    const passaEquipamento = equipamento === '' || exercicio.equipamento === EQUIPAMENTOS[equipamento];
-    const passaGrupo = grupo === '' || exercicio.grupoMuscular === GRUPOS[grupo];
-    return passaBusca && passaEquipamento && passaGrupo;
-  });
-
   if (exerciciosSalvos.length === 0) {
     lista.innerHTML = '';
     mensagem.innerHTML = 'Você ainda não salvou exercícios. Adicione alguns na página <a href="exercicios.html">Exercícios</a>.';
     return;
   }
+
+  const filtrados = filtrarExercicios(
+    exerciciosSalvos,
+    document.querySelector('#modal-busca').value,
+    document.querySelector('#modal-equipamento').value,
+    document.querySelector('#modal-grupo').value
+  );
 
   if (filtrados.length === 0) {
     lista.innerHTML = '';
@@ -215,8 +188,6 @@ function renderizarTreino(indiceAberto) {
   let html = '';
   exerciciosDoTreino.forEach(function (exercicio, i) {
     const aberto = i === indiceAberto;
-    const qtdSeries = exercicio.series.length;
-    const textoSeries = qtdSeries === 1 ? '1 série' : `${qtdSeries} séries`;
 
     // linhas da tabela de séries
     let linhas = '';
@@ -242,7 +213,7 @@ function renderizarTreino(indiceAberto) {
           <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start" data-bs-toggle="collapse" data-bs-target="#treino-exercicio-${i}" aria-expanded="${aberto}" aria-controls="treino-exercicio-${i}">
             <span>
               <span class="d-block fw-bold">${exercicio.nome}</span>
-              <span class="d-block small text-secondary">${textoSeries}</span>
+              <span class="d-block small text-secondary">${quantidade(exercicio.series.length, 'série', 'séries')}</span>
             </span>
             <i class="bi bi-chevron-down" aria-hidden="true"></i>
           </button>
@@ -391,11 +362,6 @@ $(document).ready(function () {
     carregarTreino(idTreino);
   }
 
-  // impede que o Enter na busca do modal envie o formulário
-  $('form[role="search"]').on('submit', function (event) {
-    event.preventDefault();
-  });
-
   // troca da foto do treino: atualiza a prévia
   $('#treino-foto').on('change', atualizarPrevia);
 
@@ -426,7 +392,7 @@ $(document).ready(function () {
   $('#lista-treino').on('click', '.btn-adicionar-serie', function () {
     const i = $(this).data('exercicio');
     const series = exerciciosDoTreino[i].series;
-    const ultima = series[series.length - 1] || { repeticoes: 10, carga: '' };
+    const ultima = series[series.length - 1] || { repeticoes: 10, carga: '' }; // lista vazia: série padrão
 
     series.push({ repeticoes: ultima.repeticoes, carga: ultima.carga });
     renderizarTreino(i);

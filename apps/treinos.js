@@ -1,15 +1,7 @@
 // =========================================================
 // MEUS TREINOS — lista, busca e exclusão dos treinos salvos
+// (usa API_URL, quantidade, fotoCloudinary... do comum.js)
 // =========================================================
-
-// Endereço do JSON Server (rodar: npx json-server db.json)
-const API_URL = 'http://localhost:3000';
-
-// Endereço base das fotos no Cloudinary
-const CLOUDINARY_URL = 'https://res.cloudinary.com/ids4qzpd/image/upload/';
-
-// Foto usada quando o treino não tem uma salva (treinos antigos)
-const FOTO_PADRAO = 'v1794088237/treino-triceps.webp';
 
 // Treinos carregados do JSON Server
 let treinos = [];
@@ -37,14 +29,14 @@ async function carregarTreinos() {
 // Monta os cards na tela, aplicando a busca
 function renderizarTreinos() {
   const lista = document.querySelector('#lista-treinos');
-  const busca = document.querySelector('#busca-treino').value.toLowerCase();
-
-  const filtrados = treinos.filter(treino => treino.nome.toLowerCase().includes(busca));
 
   if (treinos.length === 0) {
     lista.innerHTML = '<p class="col-12 text-secondary">Você ainda não tem treinos. Clique em "+ Treino" para criar o primeiro.</p>';
     return;
   }
+
+  const busca = document.querySelector('#busca-treino').value.toLowerCase();
+  const filtrados = treinos.filter(treino => treino.nome.toLowerCase().includes(busca));
 
   if (filtrados.length === 0) {
     lista.innerHTML = '<p class="col-12 text-secondary">Nenhum treino encontrado.</p>';
@@ -54,24 +46,18 @@ function renderizarTreinos() {
   let html = '';
   filtrados.forEach(function (treino) {
     // sem descrição: mostra quantos exercícios o treino tem
-    const qtd = treino.exercicios.length;
-    const textoExercicios = qtd === 1 ? '1 exercício' : `${qtd} exercícios`;
-    const descricao = treino.descricao || textoExercicios;
+    const descricao = treino.descricao || quantidade(treino.exercicios.length, 'exercício', 'exercícios');
 
     // foto escolhida no treino (ou a padrão)
-    const foto = treino.imagem || FOTO_PADRAO;
+    const foto = treino.imagem || FOTO_PADRAO_TREINO;
 
     html += `
       <div class="col">
         <div class="card border-secondary h-100 overflow-hidden">
 
-          <!-- Foto escolhida no treino, em 3 tamanhos (srcset) -->
           <img
-            src="${CLOUDINARY_URL}w_800,f_auto,q_auto/${foto}"
-            srcset="
-              ${CLOUDINARY_URL}w_400,f_auto,q_auto/${foto} 400w,
-              ${CLOUDINARY_URL}w_800,f_auto,q_auto/${foto} 800w,
-              ${CLOUDINARY_URL}w_1200,f_auto,q_auto/${foto} 1200w"
+            src="${fotoCloudinary(foto, 800)}"
+            srcset="${srcsetCloudinary(foto)}"
             sizes="(min-width: 1200px) 30vw, (min-width: 576px) 45vw, 100vw"
             class="card-img-top card-img-exercicio" alt="${treino.nome}" loading="lazy">
 
@@ -136,11 +122,6 @@ async function excluirTreino(id) {
 // EVENTOS
 $(document).ready(function () {
   carregarTreinos();
-
-  // impede que o Enter na busca recarregue a página
-  $('form[role="search"]').on('submit', function (event) {
-    event.preventDefault();
-  });
 
   // busca por nome
   $('#busca-treino').on('input', renderizarTreinos);

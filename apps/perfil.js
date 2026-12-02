@@ -2,76 +2,51 @@
 // PERFIL — validação, localStorage, máscaras e cálculo de saúde
 // =========================================================
 
-// Seleciona o formulário e o grupo de campos dos dados pessoais
 const form = document.querySelector('#form-perfil');
 const camposDados = document.querySelector('#dados-pessoais-campos');
+
+const campoNome = document.querySelector('#perfil-nome');
+const campoCpf = document.querySelector('#perfil-cpf');
+const campoTelefone = document.querySelector('#perfil-telefone');
+const campoEmail = document.querySelector('#perfil-email');
+const campoAltura = document.querySelector('#perfil-altura');
+const campoPeso = document.querySelector('#perfil-peso');
+const campoIdade = document.querySelector('#perfil-idade');
 
 // ---------------------------------------------------------
 // 1. MENSAGENS DE ERRO PERSONALIZADAS (balões do navegador)
 // ---------------------------------------------------------
 
-// Regex: apenas letras (com acento) e espaços
+// Cada campo com a sua mensagem
+const mensagensErro = [
+  { campo: campoNome, mensagem: 'Informe seu nome completo, só com letras (mínimo de 3 caracteres).' },
+  { campo: campoCpf, mensagem: 'Informe um CPF no formato 000.000.000-00.' },
+  { campo: campoTelefone, mensagem: 'Informe um telefone no formato (00) 00000-0000.' },
+  { campo: campoEmail, mensagem: 'Por favor, insira um e-mail válido (ex: nome@exemplo.com).' },
+  { campo: campoAltura, mensagem: 'Informe a altura entre 100 e 250 cm.' },
+  { campo: campoPeso, mensagem: 'Informe o peso entre 30 e 300 kg.' },
+  { campo: campoIdade, mensagem: 'Informe a idade entre 12 e 120 anos.' }
+];
+
+mensagensErro.forEach(function (item) {
+  // invalid: o campo não passou na validação → mostra a mensagem
+  item.campo.addEventListener('invalid', function () {
+    item.campo.setCustomValidity(item.mensagem);
+  });
+
+  // input: limpa a mensagem ao digitar novamente
+  item.campo.addEventListener('input', function () {
+    item.campo.setCustomValidity('');
+  });
+});
+
+// Validação personalizada com Regex: o nome só aceita letras (com acento) e espaços
 const regexNome = /^[A-Za-zÀ-ÿ\s]+$/;
 
-const campoNome = document.querySelector('#perfil-nome');
-campoNome.addEventListener('invalid', function () {
-  campoNome.setCustomValidity('Informe seu nome completo, só com letras (mínimo de 3 caracteres).');
-});
 campoNome.addEventListener('input', function () {
-  campoNome.setCustomValidity(''); // limpa a mensagem ao digitar novamente
-
-  // validação personalizada com Regex
   if (!regexNome.test(campoNome.value)) {
     campoNome.setCustomValidity('O nome deve conter apenas letras e espaços.');
   }
-});
-
-const campoCpf = document.querySelector('#perfil-cpf');
-campoCpf.addEventListener('invalid', function () {
-  campoCpf.setCustomValidity('Informe um CPF no formato 000.000.000-00.');
-});
-campoCpf.addEventListener('input', function () {
-  campoCpf.setCustomValidity('');
-});
-
-const campoTelefone = document.querySelector('#perfil-telefone');
-campoTelefone.addEventListener('invalid', function () {
-  campoTelefone.setCustomValidity('Informe um telefone no formato (00) 00000-0000.');
-});
-campoTelefone.addEventListener('input', function () {
-  campoTelefone.setCustomValidity('');
-});
-
-const campoEmail = document.querySelector('#perfil-email');
-campoEmail.addEventListener('invalid', function () {
-  campoEmail.setCustomValidity('Por favor, insira um e-mail válido (ex: nome@exemplo.com).');
-});
-campoEmail.addEventListener('input', function () {
-  campoEmail.setCustomValidity('');
-});
-
-const campoAltura = document.querySelector('#perfil-altura');
-campoAltura.addEventListener('invalid', function () {
-  campoAltura.setCustomValidity('Informe a altura entre 100 e 250 cm.');
-});
-campoAltura.addEventListener('input', function () {
-  campoAltura.setCustomValidity('');
-});
-
-const campoPeso = document.querySelector('#perfil-peso');
-campoPeso.addEventListener('invalid', function () {
-  campoPeso.setCustomValidity('Informe o peso entre 30 e 300 kg.');
-});
-campoPeso.addEventListener('input', function () {
-  campoPeso.setCustomValidity('');
-});
-
-const campoIdade = document.querySelector('#perfil-idade');
-campoIdade.addEventListener('invalid', function () {
-  campoIdade.setCustomValidity('Informe a idade entre 12 e 120 anos.');
-});
-campoIdade.addEventListener('input', function () {
-  campoIdade.setCustomValidity('');
 });
 
 // ---------------------------------------------------------
@@ -97,7 +72,7 @@ function calcularSaude(pessoa) {
     faixa = 'Obesidade';
   }
 
-  // Gasto basal (fórmula de Mifflin-St Jeor)
+  // Gasto basal (fórmula de Mifflin-St Jeor): +5 para homens, -161 para mulheres
   let gasto = 10 * peso + 6.25 * altura - 5 * idade;
   if (pessoa.sexo === 'masculino') {
     gasto = gasto + 5;
@@ -116,80 +91,74 @@ function calcularSaude(pessoa) {
 function carregarPerfil() {
   const dados = localStorage.getItem('dadosPerfil');
 
-  if (dados) {
-    const pessoa = JSON.parse(dados);
-
-    campoNome.value = pessoa.nome;
-    campoCpf.value = pessoa.cpf;
-    campoTelefone.value = pessoa.telefone;
-    campoEmail.value = pessoa.email;
-    campoAltura.value = pessoa.altura;
-    campoPeso.value = pessoa.peso;
-    campoIdade.value = pessoa.idade;
-
-    // marca o radio do sexo salvo
-    document.querySelector(`input[name="sexo"][value="${pessoa.sexo}"]`).checked = true;
-
-    calcularSaude(pessoa);
+  if (!dados) {
+    return; // nada salvo ainda: ficam os valores de exemplo do HTML
   }
+
+  const pessoa = JSON.parse(dados);
+
+  campoNome.value = pessoa.nome;
+  campoCpf.value = pessoa.cpf;
+  campoTelefone.value = pessoa.telefone;
+  campoEmail.value = pessoa.email;
+  campoAltura.value = pessoa.altura;
+  campoPeso.value = pessoa.peso;
+  campoIdade.value = pessoa.idade;
+
+  // marca o radio do sexo salvo
+  document.querySelector(`input[name="sexo"][value="${pessoa.sexo}"]`).checked = true;
+
+  calcularSaude(pessoa);
 }
 
 // ---------------------------------------------------------
-// 4. BOTÃO EDITAR: destrava os campos
-// ---------------------------------------------------------
-const btnEditar = document.querySelector('#dados-editar');
-
-btnEditar.addEventListener('click', function () {
-  camposDados.disabled = false;
-  campoNome.focus();
-});
-
-// ---------------------------------------------------------
-// 5. SUBMIT: valida e salva no localStorage
+// 4. SUBMIT: valida e salva no localStorage
 // ---------------------------------------------------------
 form.addEventListener('submit', function (event) {
   event.preventDefault(); // impede o recarregamento da página
 
-  if (form.checkValidity()) {
-    // objeto literal com os dados do formulário
-    const pessoa = {
-      nome: campoNome.value,
-      sexo: document.querySelector('input[name="sexo"]:checked').value,
-      cpf: campoCpf.value,
-      telefone: campoTelefone.value,
-      email: campoEmail.value,
-      altura: campoAltura.value,
-      peso: campoPeso.value,
-      idade: campoIdade.value
-    };
-
-    // salvando no localStorage
-    localStorage.setItem('dadosPerfil', JSON.stringify(pessoa));
-
-    calcularSaude(pessoa);
-
-    // trava os campos de novo
-    camposDados.disabled = true;
-
-    // mensagem de sucesso com animação do jQuery
-    $('#resultado')
-      .html(`<div class="alert alert-success mb-0">Dados de ${pessoa.nome} salvos com sucesso!</div>`)
-      .hide()
-      .fadeIn(800);
-  } else {
+  if (!form.checkValidity()) {
     alert('Por favor, corrija os campos destacados antes de enviar.');
+    return;
   }
-});
 
-// Ao carregar a página, exibe os dados já salvos
-document.addEventListener('DOMContentLoaded', function () {
-  carregarPerfil();
+  // objeto literal com os dados do formulário
+  const pessoa = {
+    nome: campoNome.value,
+    sexo: document.querySelector('input[name="sexo"]:checked').value,
+    cpf: campoCpf.value,
+    telefone: campoTelefone.value,
+    email: campoEmail.value,
+    altura: campoAltura.value,
+    peso: campoPeso.value,
+    idade: campoIdade.value
+  };
+
+  localStorage.setItem('dadosPerfil', JSON.stringify(pessoa));
+
+  calcularSaude(pessoa);
+  camposDados.disabled = true; // trava os campos de novo
+
+  // mensagem de sucesso com animação do jQuery
+  $('#resultado')
+    .html(`<div class="alert alert-success mb-0">Dados de ${pessoa.nome} salvos com sucesso!</div>`)
+    .hide()
+    .fadeIn(800);
 });
 
 // ---------------------------------------------------------
-// 6. JQUERY: máscaras de entrada
+// 5. AO CARREGAR A PÁGINA
 // ---------------------------------------------------------
 $(document).ready(function () {
+  carregarPerfil();
+
+  // máscaras de entrada (jQuery Mask Plugin)
   $('#perfil-cpf').mask('000.000.000-00');
   $('#perfil-telefone').mask('(00) 00000-0000');
+
+  // botão Editar: destrava os campos
+  $('#dados-editar').on('click', function () {
+    camposDados.disabled = false;
+    campoNome.focus();
+  });
 });

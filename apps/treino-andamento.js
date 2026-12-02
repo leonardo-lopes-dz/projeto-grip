@@ -1,13 +1,10 @@
 // =========================================================
 // TREINO EM ANDAMENTO — séries concluídas, progresso e cronômetro
+// (usa API_URL e formatarNumero do comum.js)
 // =========================================================
 
-// Endereço do JSON Server (rodar: npx json-server db.json)
-const API_URL = 'http://localhost:3000';
-
 // Qual treino abrir? Vem no endereço: treino-andamento.html?id=abc
-const parametros = new URLSearchParams(window.location.search);
-const idTreino = parametros.get('id');
+const idTreino = new URLSearchParams(window.location.search).get('id');
 
 let treino = null;       // treino carregado do JSON Server
 let segundos = 0;        // tempo de treino em segundos
@@ -67,7 +64,7 @@ function renderizarExercicios() {
         <tr>
           <th scope="row" class="text-nowrap">Série ${s + 1}</th>
           <td class="dado-numerico text-center">${serie.repeticoes}</td>
-          <td class="dado-numerico text-center">${String(serie.carga).replace('.', ',')}</td>
+          <td class="dado-numerico text-center">${formatarNumero(serie.carga)}</td>
           <td class="text-end">
             <input type="checkbox" class="form-check-input fs-2 m-0 serie-concluida" data-exercicio="${i}" aria-label="Série ${s + 1} de ${exercicio.nome} concluída">
           </td>
@@ -82,7 +79,7 @@ function renderizarExercicios() {
           <button type="button" class="btn btn-expandir d-flex align-items-center justify-content-between flex-grow-1 gap-2 text-start" data-bs-toggle="collapse" data-bs-target="#execucao-exercicio-${i}" aria-expanded="${aberto}" aria-controls="execucao-exercicio-${i}">
             <span>
               <span class="d-block fw-bold">${exercicio.nome}</span>
-              <span class="d-block small text-secondary" id="series-exercicio-${i}">0 de ${exercicio.series.length} séries concluídas</span>
+              <span class="d-block small text-secondary" id="series-exercicio-${i}"></span>
             </span>
             <i class="bi bi-chevron-down" aria-hidden="true"></i>
           </button>
@@ -120,23 +117,25 @@ function renderizarExercicios() {
 // =========================================================
 // 2. PROGRESSO (conta os checkboxes marcados)
 // =========================================================
+
+// Total de séries, quantas foram marcadas e a porcentagem
+function calcularProgresso() {
+  const total = document.querySelectorAll('.serie-concluida').length;
+  const concluidas = document.querySelectorAll('.serie-concluida:checked').length;
+  const porcentagem = total > 0 ? Math.round((concluidas / total) * 100) : 0;
+
+  return { total: total, concluidas: concluidas, porcentagem: porcentagem };
+}
+
+// Atualiza o painel (porcentagem, barra e textos) e o contador de cada exercício
 function atualizarProgresso() {
-  const todas = document.querySelectorAll('.serie-concluida');
-  const marcadas = document.querySelectorAll('.serie-concluida:checked');
-
-  const total = todas.length;
-  const concluidas = marcadas.length;
-
-  let porcentagem = 0;
-  if (total > 0) {
-    porcentagem = Math.round((concluidas / total) * 100);
-  }
+  const progresso = calcularProgresso();
 
   // painel geral
-  document.querySelector('#progresso-porcentagem').textContent = `${porcentagem}%`;
-  document.querySelector('#progresso-barra .progress-bar').style.width = `${porcentagem}%`;
-  document.querySelector('#progresso-barra').setAttribute('aria-valuenow', porcentagem);
-  document.querySelector('#progresso-series').textContent = `${concluidas} de ${total} séries concluídas`;
+  document.querySelector('#progresso-porcentagem').textContent = `${progresso.porcentagem}%`;
+  document.querySelector('#progresso-barra .progress-bar').style.width = `${progresso.porcentagem}%`;
+  document.querySelector('#progresso-barra').setAttribute('aria-valuenow', progresso.porcentagem);
+  document.querySelector('#progresso-series').textContent = `${progresso.concluidas} de ${progresso.total} séries concluídas`;
 
   // contador de cada exercício
   treino.exercicios.forEach(function (exercicio, i) {
@@ -215,11 +214,10 @@ $(document).ready(function () {
       return;
     }
 
-    const total = document.querySelectorAll('.serie-concluida').length;
-    const concluidas = document.querySelectorAll('.serie-concluida:checked').length;
+    const progresso = calcularProgresso();
 
-    if (concluidas < total) {
-      const continuar = confirm(`Você concluiu ${concluidas} de ${total} séries. Finalizar mesmo assim?`);
+    if (progresso.concluidas < progresso.total) {
+      const continuar = confirm(`Você concluiu ${progresso.concluidas} de ${progresso.total} séries. Finalizar mesmo assim?`);
       if (!continuar) {
         return;
       }
@@ -230,14 +228,9 @@ $(document).ready(function () {
     $('.serie-concluida, #btn-pausar, #btn-finalizar').prop('disabled', true);
 
     // preenche o modal com o resumo do treino
-    let porcentagem = 0;
-    if (total > 0) {
-      porcentagem = Math.round((concluidas / total) * 100);
-    }
-
     document.querySelector('#finalizado-nome').textContent = treino.nome;
-    document.querySelector('#finalizado-series').textContent = `${concluidas}/${total}`;
-    document.querySelector('#finalizado-porcentagem').textContent = `${porcentagem}%`;
+    document.querySelector('#finalizado-series').textContent = `${progresso.concluidas}/${progresso.total}`;
+    document.querySelector('#finalizado-porcentagem').textContent = `${progresso.porcentagem}%`;
     document.querySelector('#finalizado-tempo').textContent = document.querySelector('#cronometro').textContent;
 
     // abre o modal pelo JavaScript (função do próprio Bootstrap)
