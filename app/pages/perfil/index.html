@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GRIP — Editar perfil</title>
 
-  <!-- BOOTSTRAP (via npm) -->
-  <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <!-- BOOTSTRAP (via CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
 
-  <!-- BOOTSTRAP ICONS (via npm) -->
-  <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+  <!-- BOOTSTRAP ICONS (via CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 
   <!-- MEU CSS -->
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
 
       <!-- DIREITA: Editar Perfil (página atual) -->
       <div class="nav nav-pills">
-        <a href="perfil.html" class="nav-link active fw-semibold py-1" aria-current="page">
+        <a href="../perfil/index.html" class="nav-link active fw-semibold py-1" aria-current="page">
           <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Perfil
         </a>
       </div>
@@ -41,17 +41,12 @@
       <div class="nav nav-pills w-100 gap-2">
 
         <!-- Link 1: Início -->
-        <a href="../index.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
+        <a href="../../../index.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
           <i class="bi bi-house-door-fill me-1" aria-hidden="true"></i>Início
         </a>
 
-        <!-- Link 2: Exercícios -->
-        <a href="exercicios.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
-          <i class="bi bi-fire me-1" aria-hidden="true"></i>Exercícios
-        </a>
-
-        <!-- Link 3: Treinos -->
-        <a href="treinos.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
+        <!-- Link 2: Treinos -->
+        <a href="../treinos/index.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
           <i class="bi bi-bookmark-plus-fill me-1" aria-hidden="true"></i>Treinos
         </a>
 
@@ -64,13 +59,10 @@
     <span class="text-white fs-4 fw-bold mb-4">GRIP</span>
 
     <nav class="nav nav-pills flex-column mb-auto">
-      <a href="../index.html" class="nav-link text-secondary fw-semibold mb-2">
+      <a href="../../../index.html" class="nav-link text-secondary fw-semibold mb-2">
         <i class="bi bi-house-door-fill me-2" aria-hidden="true"></i>Início
       </a>
-      <a href="exercicios.html" class="nav-link text-secondary fw-semibold mb-2">
-        <i class="bi bi-fire me-2" aria-hidden="true"></i>Exercícios
-      </a>
-      <a href="treinos.html" class="nav-link text-secondary fw-semibold mb-2">
+      <a href="../treinos/index.html" class="nav-link text-secondary fw-semibold mb-2">
         <i class="bi bi-bookmark-plus-fill me-2" aria-hidden="true"></i>Treinos
       </a>
     </nav>
@@ -78,7 +70,7 @@
     <hr class="border-secondary">
 
     <div class="nav nav-pills flex-column">
-      <a href="perfil.html" class="nav-link active fw-semibold" aria-current="page">
+      <a href="../perfil/index.html" class="nav-link active fw-semibold" aria-current="page">
         <i class="bi bi-person-circle me-2" aria-hidden="true"></i>Perfil
       </a>
     </div>
@@ -90,12 +82,12 @@
     <!-- SEÇÃO DE SAUDAÇÃO -->
     <section>
       <h1 class="fw-bold mb-1">Editar perfil</h1>
-      <p class="fs-6 text-secondary">Atualize sua foto, seus dados de cadastro e sua senha.</p>
+      <p class="fs-6 text-secondary">Atualize seus dados de cadastro.</p>
     </section>
 
     <hr class="border-secondary">
 
-    <!-- Validação nativa do HTML (required, pattern, min/max) + mensagens personalizadas em apps/perfil.js -->
+    <!-- Validação nativa do HTML (required, pattern, min/max) + mensagens personalizadas em perfil.js -->
     <form id="form-perfil">
 
       <!-- SEÇÃO: DADOS PESSOAIS -->
@@ -112,31 +104,6 @@
         <div class="card border-secondary">
           <div class="card-body p-4">
 
-            <!-- Foto de perfil -->
-            <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 mb-4">
-
-              <!-- Avatar: mostra a foto ou, sem foto, o ícone padrão -->
-              <div class="avatar-perfil flex-shrink-0">
-                <i id="perfil-foto-icone" class="bi bi-person-fill" aria-hidden="true"></i>
-              </div>
-
-              <div>
-                <p class="form-label fw-semibold mb-2">Foto de perfil</p>
-                <div class="d-flex flex-wrap gap-2">
-                  <!-- O input fica escondido; o botão "Adicionar imagem" abre a seleção de arquivo -->
-                  <input type="file" id="perfil-foto" name="foto" class="d-none" accept="image/png, image/jpeg, image/webp">
-                  <label for="perfil-foto" class="btn btn-outline-primary fw-semibold mb-0" role="button" tabindex="0">
-                    <i class="bi bi-upload me-2" aria-hidden="true"></i>Adicionar imagem
-                  </label>
-                  <button type="button" id="perfil-foto-remover" class="btn btn-outline-secondary">
-                    <i class="bi bi-trash me-2" aria-hidden="true"></i>Remover imagem
-                  </button>
-                </div>
-                <div class="form-text">PNG, JPG ou WebP.</div>
-              </div>
-
-            </div>
-
             <!-- Campos dos dados pessoais (travados até clicar em "Editar") -->
             <fieldset id="dados-pessoais-campos" disabled>
               <legend class="visually-hidden">Dados pessoais</legend>
@@ -147,7 +114,7 @@
                   <label for="perfil-nome" class="form-label fw-semibold">Nome completo</label>
                   <div class="input-group input-icone">
                     <span class="input-group-text" aria-hidden="true"><i class="bi bi-person"></i></span>
-                    <input type="text" id="perfil-nome" name="nome" class="form-control"
+                    <input type="text" id="perfil-nome" pattern="[A-Za-zÀ-ÿ\s]+" name="nome" class="form-control"
                       value="Leonardo Lopes" autocomplete="name"
                       minlength="3" maxlength="80" required>
                   </div>
@@ -240,7 +207,7 @@
         </div>
       </section>
 
-      <!-- SEÇÃO: SAÚDE (calculada em apps/perfil.js) -->
+      <!-- SEÇÃO: SAÚDE (calculada em perfil.js) -->
       <section class="mb-4">
         <h2 class="fs-4 fw-semibold mb-1 indicador-vertical">Saúde</h2>
         <p class="text-secondary small mb-3">Calculado a partir do seu peso, altura, idade e sexo.</p>
@@ -284,61 +251,9 @@
         </div>
       </section>
 
-      <!-- SEÇÃO: SEGURANÇA (troca de senha, opcional) -->
-      <section class="mb-4">
-        <h2 class="fs-4 fw-semibold mb-1 indicador-vertical">Alterar senha</h2>
-        <p class="text-secondary small mb-3">Deixe em branco para manter a senha atual.</p>
-
-        <div class="card border-secondary">
-          <div class="card-body p-4">
-            <div class="row g-3">
-
-              <!-- Senha atual -->
-              <div class="col-12">
-                <label for="perfil-senha-atual" class="form-label fw-semibold">Senha atual</label>
-                <div class="input-group">
-                  <input type="password" id="perfil-senha-atual" name="senhaAtual" class="form-control"
-                    autocomplete="current-password">
-                  <button type="button" class="btn btn-outline-secondary btn-mostrar-senha" aria-label="Mostrar senha atual">
-                    <i class="bi bi-eye" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Nova senha -->
-              <div class="col-12 col-md-6">
-                <label for="perfil-senha-nova" class="form-label fw-semibold">Nova senha</label>
-                <div class="input-group">
-                  <input type="password" id="perfil-senha-nova" name="senhaNova" class="form-control"
-                    autocomplete="new-password" minlength="8"
-                    pattern="(?=.*[A-Za-z])(?=.*\d).{8,}" aria-describedby="ajuda-senha">
-                  <button type="button" class="btn btn-outline-secondary btn-mostrar-senha" aria-label="Mostrar nova senha">
-                    <i class="bi bi-eye" aria-hidden="true"></i>
-                  </button>
-                </div>
-                <div id="ajuda-senha" class="form-text">Mínimo de 8 caracteres, com letras e números.</div>
-              </div>
-
-              <!-- Confirmar nova senha -->
-              <div class="col-12 col-md-6">
-                <label for="perfil-senha-confirma" class="form-label fw-semibold">Confirmar nova senha</label>
-                <div class="input-group">
-                  <input type="password" id="perfil-senha-confirma" name="senhaConfirma" class="form-control"
-                    autocomplete="new-password">
-                  <button type="button" class="btn btn-outline-secondary btn-mostrar-senha" aria-label="Mostrar confirmação da senha">
-                    <i class="bi bi-eye" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- AÇÕES DO FORMULÁRIO -->
       <div class="acoes-form mb-5 mb-md-0">
-        <a href="../index.html" class="btn btn-outline-secondary">Cancelar</a>
+        <a href="../../../index.html" class="btn btn-outline-secondary">Cancelar</a>
         <button type="submit" class="btn btn-primary fw-bold">Salvar alterações</button>
       </div>
 
@@ -349,17 +264,17 @@
 
   </main>
 
-  <!-- BOOTSTRAP JS (via npm) -->
-  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- BOOTSTRAP JS (via CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- jQuery deve ser carregado primeiro -->
-  <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
 
   <!-- Depois, o plugin de máscaras que depende do jQuery -->
-  <script src="../node_modules/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery-mask-plugin@1.14.16/dist/jquery.mask.min.js"></script>
 
   <!-- Por último, o JS da página -->
-  <script src="../apps/perfil.js"></script>
+  <script src="perfil.js"></script>
 
 </body>
 </html>

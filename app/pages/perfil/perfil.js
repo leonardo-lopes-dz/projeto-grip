@@ -1,10 +1,5 @@
-// =========================================================
-// PERFIL — validação, localStorage, máscaras e cálculo de saúde
-// =========================================================
-
 const form = document.querySelector('#form-perfil');
 const camposDados = document.querySelector('#dados-pessoais-campos');
-
 const campoNome = document.querySelector('#perfil-nome');
 const campoCpf = document.querySelector('#perfil-cpf');
 const campoTelefone = document.querySelector('#perfil-telefone');
@@ -12,10 +7,6 @@ const campoEmail = document.querySelector('#perfil-email');
 const campoAltura = document.querySelector('#perfil-altura');
 const campoPeso = document.querySelector('#perfil-peso');
 const campoIdade = document.querySelector('#perfil-idade');
-
-// ---------------------------------------------------------
-// 1. MENSAGENS DE ERRO PERSONALIZADAS (balões do navegador)
-// ---------------------------------------------------------
 
 // Cada campo com a sua mensagem
 const mensagensErro = [
@@ -29,29 +20,17 @@ const mensagensErro = [
 ];
 
 mensagensErro.forEach(function (item) {
-  // invalid: o campo não passou na validação → mostra a mensagem
+
   item.campo.addEventListener('invalid', function () {
     item.campo.setCustomValidity(item.mensagem);
   });
 
-  // input: limpa a mensagem ao digitar novamente
+  // limpa a mensagem de erro
   item.campo.addEventListener('input', function () {
     item.campo.setCustomValidity('');
   });
 });
 
-// Validação personalizada com Regex: o nome só aceita letras (com acento) e espaços
-const regexNome = /^[A-Za-zÀ-ÿ\s]+$/;
-
-campoNome.addEventListener('input', function () {
-  if (!regexNome.test(campoNome.value)) {
-    campoNome.setCustomValidity('O nome deve conter apenas letras e espaços.');
-  }
-});
-
-// ---------------------------------------------------------
-// 2. CÁLCULO DE SAÚDE (IMC e gasto basal)
-// ---------------------------------------------------------
 function calcularSaude(pessoa) {
   const peso = parseFloat(pessoa.peso);
   const altura = parseFloat(pessoa.altura);
@@ -85,9 +64,6 @@ function calcularSaude(pessoa) {
   document.querySelector('#perfil-gasto').textContent = Math.round(gasto);
 }
 
-// ---------------------------------------------------------
-// 3. LOCALSTORAGE: carregar os dados salvos
-// ---------------------------------------------------------
 function carregarPerfil() {
   const dados = localStorage.getItem('dadosPerfil');
 
@@ -95,7 +71,7 @@ function carregarPerfil() {
     return; // nada salvo ainda: ficam os valores de exemplo do HTML
   }
 
-  const pessoa = JSON.parse(dados);
+  const pessoa = JSON.parse(dados); // a variável 'dados' vira objeto
 
   campoNome.value = pessoa.nome;
   campoCpf.value = pessoa.cpf;
@@ -111,13 +87,10 @@ function carregarPerfil() {
   calcularSaude(pessoa);
 }
 
-// ---------------------------------------------------------
-// 4. SUBMIT: valida e salva no localStorage
-// ---------------------------------------------------------
 form.addEventListener('submit', function (event) {
   event.preventDefault(); // impede o recarregamento da página
 
-  if (!form.checkValidity()) {
+  if (!form.checkValidity()) { // pergunta se o formulário está correto
     alert('Por favor, corrija os campos destacados antes de enviar.');
     return;
   }
@@ -146,13 +119,12 @@ form.addEventListener('submit', function (event) {
     .fadeIn(800);
 });
 
-// ---------------------------------------------------------
-// 5. AO CARREGAR A PÁGINA
-// ---------------------------------------------------------
+// JQuery
+
 $(document).ready(function () {
   carregarPerfil();
 
-  // máscaras de entrada (jQuery Mask Plugin)
+  // máscaras mudam o que é preenchido em tempo real
   $('#perfil-cpf').mask('000.000.000-00');
   $('#perfil-telefone').mask('(00) 00000-0000');
 

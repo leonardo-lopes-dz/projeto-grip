@@ -2,83 +2,175 @@
 
 ### **Autor:** Leonardo Lopes Dzevenka
 
-Este projeto tem como objetivo desenvolver progressivamente e de forma didática uma aplicação web voltada para a **montagem e organização de treinos de musculação**.
+O **GRIP** é uma aplicação web acadêmica para **montar e organizar treinos de musculação**.
 
-O **GRIP** permite que o usuário consulte exercícios de acordo com o grupo muscular escolhido, selecione os exercícios desejados e monte treinos personalizados, definindo informações como séries e repetições.
+O usuário cria um treino, escolhe uma foto, busca exercícios na **API pública Wger** filtrando por grupo muscular e salva tudo na **API fake (JSON Server)**. Os treinos aparecem em cards na página Meus treinos, de onde podem ser excluídos ou abertos para execução. A página de Perfil valida os dados pessoais, aplica máscaras e guarda as informações no **localStorage** do navegador.
 
-O diferencial da aplicação é facilitar a **montagem de treinos a partir dos grupos musculares**, utilizando uma API Fake para consultar os exercícios relacionados ao grupo selecionado.
+## 🌐 Site no ar - GitHub Pages
 
-O frontend da aplicação é desenvolvido com **HTML, CSS e JavaScript**, utilizando um framework CSS para construção de layouts responsivos. O backend é simulado por uma **API Fake utilizando JSON Server**.
+**https://leonardo-lopes-dz.github.io/projeto-grip/**
+
+> O GitHub Pages só serve os arquivos. Os dados dos treinos vêm do JSON Server, que roda no seu computador (veja o Manual de execução). Com o JSON Server desligado, a página Meus treinos mostra uma mensagem de erro no lugar dos cards. Na primeira vez, o navegador pode pedir permissão para o site acessar a rede local: permita.
 
 ## 📚 Documentação do Projeto
 
-Para entender as regras de negócio, o escopo e a arquitetura técnica da aplicação, consulte os documentos abaixo:
-
-* [📄 Product Requirements Document (PRD)](docs/prd.md) - Visão geral, atores, histórias de usuário, escopo e requisitos do sistema.
-* [🛠️ Especificação Técnica (Tech Spec)](docs/architecture.md) - Diagrama de banco de dados (DER), dicionário de dados, estrutura do `db.json` e rotas da API.
+* [📄 Product Requirements Document (PRD)](docs/prd.md) - Visão geral, atores, histórias de usuário, escopo e requisitos.
+* [🛠️ Especificação Técnica (Architecture)](docs/architecture.md) - Estrutura de pastas, modelo de dados, `db.json` e rotas das APIs.
+* [✅ Checklist](docs/checklist.md) - Indicadores de desempenho (IDs) da disciplina.
 
 ## 🎨 Design
 
-* [🎨 Design System](docs/design-system.md) - Identidade visual, cores, tipografia e padrões de componentes da aplicação.
-* [🖼️ Protótipo no Stitch](https://stitch.withgoogle.com/projects/464266996928876852) - Telas e protótipo interativo da aplicação.
-
-## 🌐 Site em Produção - GitHub Pages
-
-> 🚧 **Em desenvolvimento.**
-
-<!-- Quando o projeto estiver publicado, substituir pelo endereço:
-https://SEU-USUARIO.github.io/grip/
--->
+* [🎨 Design System](docs/design-system.md) - Identidade visual, cores, tipografia e padrões de componentes.
+* [🖼️ Protótipo no Stitch](https://stitch.withgoogle.com/projects/464266996928876852) - Telas e protótipo interativo.
 
 ## 💻 Tecnologias e Dependências
 
-* **HTML5** - Estrutura das páginas.
-* **CSS3** - Estilização e responsividade.
-* **Bootstrap** - Framework CSS utilizado para construção dos layouts e componentes responsivos.
-* **JavaScript** - Lógica da aplicação e consumo das APIs.
-* **jQuery** - Manipulação do DOM e interatividade.
-* **JSON Server** - Simulação de uma API REST.
-* **Wger API** - API pública utilizada para consulta de exercícios, grupos musculares e equipamentos.
-* **Node.js** - Ambiente de desenvolvimento.
-* **NPM** - Gerenciamento de dependências.
-* **Git / GitHub** - Versionamento e hospedagem do projeto.
+* **HTML5** e **CSS3** - Estrutura e estilo das páginas.
+* **Bootstrap 5.3.8** e **Bootstrap Icons 1.13.2** - Layout responsivo, componentes e ícones (via CDN).
+* **JavaScript (ES6+)** - Lógica das páginas, com `fetch`, `async/await` e `try/catch`.
+* **jQuery 4.0.0** - Eventos, manipulação do DOM e animações (via CDN).
+* **jQuery Mask Plugin 1.14.16** - Máscaras de CPF e telefone (via CDN).
+* **JSON Server** - API fake que guarda os treinos no `db.json`.
+* **Wger API** - API pública de exercícios.
+* **Cloudinary** - Hospedagem das fotos, com WebP e `srcset`.
+* **Node.js e npm** - Ambiente de desenvolvimento e execução do JSON Server.
+* **Git / GitHub / GitHub Pages** - Versionamento e publicação.
 
 ### Justificativa das escolhas
 
-O **Bootstrap** foi escolhido por oferecer componentes prontos, suporte à criação de layouts responsivos e integração com Flexbox e Grid, facilitando o desenvolvimento de uma interface adaptável para diferentes tamanhos de tela. Além disso, possui ampla utilização e uma comunidade ativa, o que facilita a consulta de documentação e exemplos durante o desenvolvimento.
+O **Bootstrap** foi escolhido por oferecer componentes prontos e um grid responsivo com Flexbox, o que facilita adaptar a interface a celulares e computadores.
 
-A **Wger API** foi escolhida por disponibilizar uma base de dados relacionada diretamente ao objetivo do GRIP, permitindo consultar exercícios, grupos musculares e equipamentos. A integração com essa API agrega valor ao sistema ao possibilitar que os exercícios sejam obtidos dinamicamente, evitando a necessidade de cadastrar manualmente todos os exercícios na aplicação e permitindo a montagem de treinos a partir do grupo muscular selecionado.
+A **Wger API** foi escolhida por ter uma base de exercícios organizada por grupo muscular e equipamento, exatamente o que o GRIP precisa para montar treinos sem cadastrar cada exercício à mão.
+
+## 📁 Estrutura de pastas
+
+```
+index.html                       Página inicial
+app/
+├── style.css                    CSS global, usado por todas as páginas
+└── pages/
+    ├── treinos/                 index.html + treinos.js   (Meus treinos: GET e DELETE)
+    ├── treino/                  index.html + treino.js    (Novo treino: Wger e POST)
+    ├── perfil/                  index.html + perfil.js    (Perfil: validação, máscaras e localStorage)
+    └── treino-andamento/        index.html                (tela estática)
+db.json                          Dados da API fake (JSON Server)
+docs/                            Documentação
+```
+
+Cada página tem a sua pasta, com o HTML e o JavaScript dela juntos, e o CSS global fica em `app/style.css`. Mais detalhes em [docs/architecture.md](docs/architecture.md).
 
 ## 🚀 Manual de execução
 
-> 🚧 **Em andamento.** As instruções para instalação, configuração das dependências, execução do JSON Server e inicialização da aplicação serão adicionadas conforme o ambiente do projeto for configurado.
+### Pré-requisitos
 
-## 📌 Status do Projeto
+* [Node.js](https://nodejs.org/) com npm.
+* [Git](https://git-scm.com/).
+* [VS Code](https://code.visualstudio.com/) com a extensão **Live Server** (ou outro servidor local).
 
-🚧 **Em desenvolvimento**
+### Passo a passo
 
-> O protótipo visual da aplicação já foi desenvolvido e a implementação do sistema está em andamento.
+1. Clone o repositório e entre na pasta:
+
+   ```bash
+   git clone https://github.com/leonardo-lopes-dz/projeto-grip.git
+   cd projeto-grip
+   ```
+
+2. Instale as dependências:
+
+   ```bash
+   npm install
+   ```
+
+3. Em um terminal, na raiz do projeto, ligue a API fake e deixe esse terminal aberto:
+
+   ```bash
+   npx json-server db.json
+   ```
+
+   Ela fica disponível em `http://localhost:3000`. Para conferir, abra `http://localhost:3000/treinos` no navegador.
+
+4. Abra a pasta do projeto no VS Code e clique em **Go Live**, na barra inferior. O Live Server abre o `index.html` em `http://127.0.0.1:5500`.
+
+   > O arquivo `.vscode/settings.json` faz o Live Server ignorar o `db.json`. Sem ele, a página recarregaria toda vez que um treino fosse salvo.
+
+5. Outra opção: com o JSON Server ligado (passo 3), use o [site no ar](https://leonardo-lopes-dz.github.io/projeto-grip/).
+
+### Como usar
+
+1. **Perfil:** clique em **Editar**, preencha os dados e salve. Os dados ficam no navegador e voltam quando a página é aberta de novo.
+2. **Novo treino:** em Meus treinos, clique em **+ Treino**. Dê um título, escolha a foto, filtre os exercícios por grupo muscular, marque os que quiser (eles vão para o bloco **No treino**) e clique em **Criar treino**.
+3. **Meus treinos:** veja os cards dos treinos salvos, exclua um treino pela lixeira ou clique em **Executar** para abrir a tela de treino em andamento.
 
 ## 📱 Telas da aplicação
 
-### 📋 Meus Treinos
+### 🏠 Início
 
-<img width="1600" height="1280" alt="Página inicial do GRIP" src="https://github.com/user-attachments/assets/97e61c10-5e76-4892-afa7-2f1c64758324" />
+![Página inicial do GRIP](docs/telas/inicio.png)
 
-### 🛠️ Montar Treino
+### 📋 Meus treinos
 
-<img width="1600" height="1280" alt="Página de exercícios do GRIP" src="https://github.com/user-attachments/assets/169960b2-75c6-4884-aa5b-c0c1e184becc" />
+![Página Meus treinos com os cards](docs/telas/treinos.png)
 
-### 🏋️ Exercícios
+### 🛠️ Novo treino
 
-<img width="1600" height="1280" alt="Página de montagem de treino do GRIP" src="https://github.com/user-attachments/assets/2822a263-ed6e-42f4-ae51-af0f3ad69cb2" />
+![Formulário de novo treino com a biblioteca da Wger](docs/telas/novo-treino.png)
 
-### 🏠 Página Inicial
+### 👤 Perfil
 
-<img width="1600" height="1280" alt="Página de meus treinos do GRIP" src="https://github.com/user-attachments/assets/0d5469ed-1349-4bea-baf9-b14256566f7a" />
+![Página de perfil](docs/telas/perfil.png)
+
+### ⏱️ Treino em andamento
+
+![Tela de treino em andamento](docs/telas/treino-andamento.png)
+
+## ✅ Checklist | Indicadores de Desempenho (ID) dos Resultados de Aprendizagem (RA)
+
+#### RA1 - Utilizar Frameworks CSS para estilização de elementos HTML e criação de layouts responsivos.
+
+* [X] ID 01 - Prototipa interfaces adaptáveis para no mínimo os tamanhos de tela mobile e desktop, usando ferramentas de design tradicionais (Figma, Quant UX ou Sketch) ou IA (Stitch).
+* [X] ID 02 - Implementa layout responsivo com Framework CSS (Bootstrap, Materialize) usando Flexbox ou Grid do próprio framework.
+* [X] ID 03 - Implementa layout responsivo com CSS puro, usando Flexbox ou Grid Layout.
+* [X] ID 04 - Utiliza componentes prontos de um Framework CSS (ex.: card, button) e componentes JavaScript do framework (ex.: modal, carousel).
+* [X] ID 05 - Cria layout fluido usando unidades relativas (vw, vh, %, em, rem) no lugar de unidades fixas (px).
+* [X] ID 06 - Aplica um Design System consistente (cores, tipografia, padrões de componentes) em toda a aplicação.
+* [ ] ID 07 - Utiliza Sass (SCSS) com ou sem framework, aplicando variáveis, mixins e funções para modularizar o código.
+* [X] ID 08 - Aplica tipografia responsiva (media queries mobile first) ou tipografia fluida (função clamp() + unidades relativas).
+* [X] ID 09 - Aplica técnicas de responsividade de imagens usando CSS (object-fit, containers com unidades relativas).
+* [X] ID 10 - Otimiza imagens usando formatos modernos (WebP) e carregamento adaptativo (srcset, picture, ou parâmetros do Cloudinary).
+
+#### RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente.
+
+* [X] ID 11 - Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
+* [X] ID 12 - Aplica expressões regulares (REGEX) para validações customizadas (e-mail, telefone, datas, etc.).
+* [X] ID 13 - Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
+* [X] ID 14 - Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
+
+#### RA3 - Aplicar ferramentas para otimização do processo de desenvolvimento web.
+
+* [X] ID 15 - Configura ambiente com Node.js e NPM para gerenciamento de pacotes e dependências.
+* [X] ID 16 - Utiliza boas práticas de versionamento no Git/GitHub (branch main ou branches específicos, uso de `.gitignore`).
+* [X] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
+* [X] ID 18 - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
+* [ ] ID 19 - Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
+
+#### RA4 - Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade de páginas web.
+
+* [X] ID 20 - Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos).
+* [X] ID 21 - Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin).
+
+#### RA5 - Efetuar requisições assíncronas para uma API fake e APIs públicas, permitindo a obtenção e manipulação de dados dinamicamente.
+
+* [X] ID 22 - Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
+* [X] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
+* [X] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
+
+## 📌 Status do Projeto
+
+✅ **Entrega 3 concluída:** aplicação funcional, com formulários validados, localStorage, jQuery, API fake e API pública.
 
 ## 👨‍💻 Projeto
 
 **GRIP — Sistema de Montagem e Organização de Treinos**
 
-Projeto desenvolvido para fins acadêmicos e didáticos.
+Projeto desenvolvido para fins acadêmicos e didáticos (UTFPR).

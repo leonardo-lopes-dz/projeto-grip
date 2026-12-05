@@ -1,135 +1,134 @@
 # 🛠️ Especificação Técnica (Architecture) - GRIP
 
-Este documento detalha a arquitetura técnica, o modelo de dados e os contratos de API (via JSON Server) necessários para o funcionamento do sistema GRIP.
+Este documento descreve a arquitetura final da Entrega 3: como os arquivos estão organizados, como os dados são guardados no JSON Server e no localStorage e quais endereços das APIs a aplicação usa.
 
-## 1. Modelo de Dados (Diagrama ER)
+## 1. Visão geral
 
-Abaixo está o Diagrama Entidade-Relacionamento (DER) que representa a estrutura do nosso banco de dados (`db.json`) e como as informações se conectam.
+O GRIP roda inteiro no navegador. Cada página tem o seu próprio JavaScript, e só três páginas têm JS:
+
+| Página | Arquivo JS | O que faz |
+| --- | --- | --- |
+| Meus treinos | `app/pages/treinos/treinos.js` | Lista os treinos do JSON Server (GET) e exclui (DELETE) |
+| Novo treino | `app/pages/treino/treino.js` | Busca exercícios na Wger, monta o treino e grava no JSON Server (POST) |
+| Perfil | `app/pages/perfil/perfil.js` | Valida o formulário, aplica máscaras e guarda os dados no localStorage |
+| Início | — | Tela estática (só HTML) |
+| Treino em andamento | — | Tela estática (só HTML) |
+
+Cada JS tem as suas próprias constantes (por exemplo, o endereço do JSON Server) e não depende de nenhum outro arquivo do projeto.
+
+## 2. Estrutura de pastas
+
+A organização segue o exemplo da disciplina (João Lenão): o que é de todas as páginas fica na raiz de `app/`, e cada página tem uma pasta própria em `app/pages/`, com o HTML e o JS juntos.
+
+```
+index.html                       Página inicial (é ela que o GitHub Pages abre)
+app/
+├── style.css                    CSS global, usado por todas as páginas
+└── pages/
+    ├── treinos/                 index.html + treinos.js   (listagem)
+    ├── treino/                  index.html + treino.js    (cadastro)
+    ├── perfil/                  index.html + perfil.js    (perfil e localStorage)
+    └── treino-andamento/        index.html                (tela estática)
+db.json                          Banco de dados do JSON Server
+docs/                            Documentação do projeto
+```
+
+As bibliotecas (Bootstrap, Bootstrap Icons, jQuery e jQuery Mask Plugin) são carregadas por CDN (jsDelivr), nas mesmas versões do `package.json`. Assim o site funciona no GitHub Pages, onde a pasta `node_modules` não existe.
+
+## 3. Modelo de dados (Diagrama ER)
+
+Os exercícios não ficam numa coleção separada: eles são gravados **dentro** de cada treino, no momento em que o treino é salvo. Por isso o `db.json` tem uma única coleção, `treinos`.
 
 ```mermaid
 erDiagram
-    TREINO ||--o{ TREINO_EXERCICIO : "possui"
-    EXERCICIO ||--o{ TREINO_EXERCICIO : "pertence"
+    TREINO ||--|{ EXERCICIO_DO_TREINO : "contém"
 
     TREINO {
-        integer id PK "Gerado automaticamente"
+        string id PK "Gerado pelo JSON Server"
         string nome
         string descricao
+        string imagem "Caminho da foto no Cloudinary"
     }
 
-    EXERCICIO {
-        integer id PK "Gerado automaticamente"
+    EXERCICIO_DO_TREINO {
+        integer wgerId "Id do exercício na Wger"
         string nome
         string grupoMuscular
         string equipamento
-    }
-
-    TREINO_EXERCICIO {
-        integer id PK
-        integer treinoId FK
-        integer exercicioId FK
-        integer series
-        integer repeticoes
+        string descricao "Texto sem tags HTML"
     }
 ```
 
-## 2. Dicionário de Dados
+## 4. Dicionário de dados
 
-Breve explicação das entidades principais:
+* **treinos** (JSON Server)
+  * `id`: identificador gerado pelo JSON Server no POST.
+  * `nome`: título do treino (obrigatório, mínimo de 3 caracteres).
+  * `descricao`: descrição livre do treino.
+  * `imagem`: caminho da foto escolhida no select, no Cloudinary (ex.: `v1794088237/treino-triceps.webp`).
+  * `exercicios`: lista com pelo menos um exercício, cada um com `wgerId`, `nome`, `grupoMuscular`, `equipamento` e `descricao`, copiados da Wger no momento do cadastro.
 
-* **Exercícios:** Responsável por armazenar os exercícios disponíveis no sistema.
+* **dadosPerfil** (localStorage do navegador)
+  * Objeto gravado como texto JSON com `nome`, `sexo`, `cpf`, `telefone`, `email`, `altura`, `peso` e `idade`.
 
-  * `id`: Identificador único do exercício.
-  * `nome`: Nome do exercício.
-  * `grupoMuscular`: Grupo muscular trabalhado.
-  * `equipamento`: Equipamento utilizado no exercício.
+**Regra de negócio:** um treino precisa de um título e de pelo menos um exercício. Os exercícios vêm sempre da Wger e são salvos junto com o treino, com o nome e o grupo que a Wger informa.
 
-* **Treinos:** Responsável por armazenar os treinos criados pelo usuário.
+## 5. Rotas da API fake (JSON Server)
 
-  * `id`: Identificador único do treino.
-  * `nome`: Nome do treino.
-  * `descricao`: Descrição do treino.
+O JSON Server roda em `http://localhost:3000` e cria as rotas a partir das chaves do `db.json`.
 
-* **Treino_Exercicio:** Responsável por relacionar os exercícios aos treinos e armazenar as configurações específicas de cada exercício dentro do treino.
+| Método | Rota | Onde é usada |
+| --- | --- | --- |
+| `GET` | `/treinos` | `treinos.js`: monta os cards da página Meus treinos |
+| `POST` | `/treinos` | `treino.js`: grava o formulário de Novo treino |
+| `DELETE` | `/treinos/:id` | `treinos.js`: botão de excluir do card |
 
-  * `id`: Identificador único da relação.
-  * `treinoId`: Identificador do treino.
-  * `exercicioId`: Identificador do exercício.
-  * `series`: Quantidade de séries definidas para o exercício.
-  * `repeticoes`: Quantidade de repetições definidas para o exercício.
+## 6. API pública (Wger)
 
-**Regra de Negócio:** Um treino pode possuir vários exercícios e um exercício pode estar presente em vários treinos. As séries e repetições são definidas especificamente para cada exercício dentro de cada treino.
+| Método | Endereço | Uso |
+| --- | --- | --- |
+| `GET` | `https://wger.de/api/v2/exerciseinfo/?limit=50` | Lista exercícios para a Biblioteca do Novo treino |
 
-## 3. Rotas da API (JSON Server)
+O filtro de grupo muscular acrescenta um parâmetro à URL: `category=11` (peito), `category=12` (costas), `category=13` (ombros), `category=9` (pernas), `category=10` (abdômen), `muscles=1` (bíceps) e `muscles=5` (tríceps). Bíceps e tríceps usam o músculo porque a Wger junta os dois na categoria "Arms".
 
-A aplicação consome uma API local simulada pelo JSON Server. Abaixo estão os principais endpoints:
+De cada exercício, o GRIP usa a primeira tradução (`translations[0]`: nome e descrição), a categoria (`category.name`) e o primeiro equipamento (`equipment[0].name`). A descrição chega com tags HTML, que são removidas com uma expressão regular. Se a Wger falhar, a página mostra uma mensagem de erro e o resto do formulário continua funcionando.
 
-* `GET /exercicios` - Retorna a lista de exercícios.
-* `GET /exercicios?grupoMuscular=Bíceps` - Retorna os exercícios de um determinado grupo muscular.
-* `POST /exercicios` - Cadastra um novo exercício.
-* `GET /treinos` - Retorna a lista de treinos.
-* `GET /treinos/1` - Retorna um treino específico.
-* `POST /treinos` - Cadastra um novo treino.
-* `GET /treinoExercicios?treinoId=1` - Retorna os exercícios associados a um treino.
-* `POST /treinoExercicios` - Associa um exercício a um treino, incluindo séries e repetições.
-
-## 4. Estrutura do Banco de Dados (`db.json`)
-
-Esta é a representação em formato JSON do banco de dados simulado. Esta estrutura serve de contexto para ferramentas de IA e para o JSON Server inicializar a API Fake.
+## 7. Estrutura do banco de dados (`db.json`)
 
 ```json
 {
-    "exercicios": [
+  "treinos": [
+    {
+      "id": "a1b2",
+      "nome": "Treino A — Peito e Tríceps",
+      "descricao": "Foco em força e hipertrofia",
+      "imagem": "v1794088237/treino-triceps.webp",
+      "exercicios": [
         {
-            "id": 1,
-            "nome": "Supino reto",
-            "grupoMuscular": "Peito",
-            "equipamento": "Barra"
-        },
-        {
-            "id": 2,
-            "nome": "Rosca direta",
-            "grupoMuscular": "Bíceps",
-            "equipamento": "Barra"
-        },
-        {
-            "id": 3,
-            "nome": "Rosca martelo",
-            "grupoMuscular": "Bíceps",
-            "equipamento": "Halteres"
+          "wgerId": 73,
+          "nome": "Bench Press",
+          "grupoMuscular": "Chest",
+          "equipamento": "Barbell",
+          "descricao": "Lie on the bench and push the bar."
         }
-    ],
-    "treinos": [
-        {
-            "id": 1,
-            "nome": "Treino A",
-            "descricao": "Peito e Tríceps"
-        }
-    ],
-    "treinoExercicios": [
-        {
-            "id": 1,
-            "treinoId": 1,
-            "exercicioId": 1,
-            "series": 4,
-            "repeticoes": 10
-        }
-    ]
+      ]
+    }
+  ]
 }
 ```
 
-## 5. Versões das Tecnologias
+## 8. Versões das tecnologias
 
-As versões abaixo definem as tecnologias utilizadas na implementação do sistema GRIP.
-
-* **Bootstrap:** v5.3.3
-* **jQuery:** v3.7.1
-* **JSON Server:** v1.0.0-beta.15
+* **Bootstrap:** v5.3.8 (CDN jsDelivr)
+* **Bootstrap Icons:** v1.13.2 (CDN jsDelivr)
+* **jQuery:** v4.0.0 (CDN jsDelivr)
+* **jQuery Mask Plugin:** v1.14.16 (CDN jsDelivr)
+* **JSON Server:** v1.0.0-beta.15 (executado com `npx`)
 * **Wger API:** v2
-* **JavaScript:** ES6+
+* **JavaScript:** ES6+ (`fetch` com `async/await`)
 * **HTML:** HTML5
 * **CSS:** CSS3
 
 ### Justificativa
 
-O registro das versões exatas das tecnologias busca garantir compatibilidade e previsibilidade durante o desenvolvimento do projeto. Essa especificação também serve como referência para ferramentas de Inteligência Artificial, como Cursor e GitHub Copilot, permitindo que o código seja gerado considerando corretamente as classes, métodos e recursos disponíveis nas versões utilizadas.
+O registro das versões exatas garante que o site use as mesmas bibliotecas no computador e no GitHub Pages. Os endereços do CDN repetem a versão do `package.json`, para que uma atualização de biblioteca não mude o comportamento do site sem aviso.

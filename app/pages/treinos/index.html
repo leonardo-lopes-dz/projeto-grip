@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRIP — Treinos</title>
+
+  <!-- BOOTSTRAP (via CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+  <!-- BOOTSTRAP ICONS (via CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+  <!-- MEU CSS -->
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+  <!-- HEADER SUPERIOR (mobile) -->
+  <header class="border-bottom py-3 px-3 sticky-top bg-dark d-md-none">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+
+      <!-- ESQUERDA: Logo do Site -->
+      <span class="text-white fs-4 fw-bold">
+        GRIP
+      </span>
+
+      <!-- DIREITA: Editar Perfil -->
+      <div class="nav nav-pills">
+        <a href="../perfil/index.html" class="nav-link text-secondary fw-semibold py-1">
+          <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Perfil
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- NAV BAR INFERIOR (mobile) -->
+  <nav class="navbar fixed-bottom bg-dark d-md-none">
+    <div class="container-fluid py-1">
+      <div class="nav nav-pills w-100 gap-2">
+
+        <!-- Link 1: Início -->
+        <a href="../../../index.html" class="nav-link text-secondary fw-semibold flex-fill text-center text-nowrap px-2 py-1">
+          <i class="bi bi-house-door-fill me-1" aria-hidden="true"></i>Início
+        </a>
+
+        <!-- Link 2: Treinos -->
+        <a href="../treinos/index.html" class="nav-link active fw-semibold flex-fill text-center text-nowrap px-2 py-1" aria-current="page">
+          <i class="bi bi-bookmark-plus-fill me-1" aria-hidden="true"></i>Treinos
+        </a>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- SIDENAV (desktop) -->
+  <aside class="sidenav d-none d-md-flex flex-column p-4 bg-dark position-fixed top-0 bottom-0 start-0">
+    <span class="text-white fs-4 fw-bold mb-4">GRIP</span>
+
+    <nav class="nav nav-pills flex-column mb-auto">
+      <a href="../../../index.html" class="nav-link text-secondary fw-semibold mb-2">
+        <i class="bi bi-house-door-fill me-2" aria-hidden="true"></i>Início
+      </a>
+      <a href="../treinos/index.html" class="nav-link active fw-semibold mb-2">
+        <i class="bi bi-bookmark-plus-fill me-2" aria-hidden="true"></i>Treinos
+      </a>
+    </nav>
+
+    <hr class="border-secondary">
+
+    <div class="nav nav-pills flex-column">
+      <a href="../perfil/index.html" class="nav-link text-secondary fw-semibold">
+        <i class="bi bi-person-circle me-2" aria-hidden="true"></i>Perfil
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL DA PÁGINA -->
+  <main class="container py-5">
+
+    <!-- SEÇÃO DE SAUDAÇÃO -->
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+      <section>
+        <h1 class="fw-bold mb-1">Meus treinos</h1>
+        <p class="fs-6 text-secondary">Rotina de alta performance</p>
+      </section>
+      <a href="../treino/index.html" class="btn btn-primary btn-lg h-100 fw-bold py-4 col-md-4">+ Treino</a>
+    </div>
+
+    <hr class="border-secondary">
+
+    <!-- SEÇÃO DE CARDS DE TREINOS (gerados por treinos.js) -->
+    <section id="lista-treinos" class="row g-3 row-cols-1 row-cols-sm-2 row-cols-xl-3 mb-4"></section>
+
+  </main>
+
+  <!-- BOOTSTRAP JS (via CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- jQuery -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
+
+  <!-- JS da página -->
+  <script src="treinos.js"></script>
+</body>
+</html>
