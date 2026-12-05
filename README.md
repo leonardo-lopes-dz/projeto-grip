@@ -126,7 +126,11 @@ Cada página tem a sua pasta, com o HTML e o JavaScript dela juntos, e o CSS glo
 
 ## 📌 Status do Projeto
 
-✅ **Entrega 3 concluída:** aplicação funcional, com formulários validados, localStorage, jQuery, API fake e API pública.
+## 📌 Status do Projeto
+
+✅ **Entrega 3 concluída:** o escopo implementado contempla todos os IDs marcados no checklist acima, incluindo os 11 indicadores da Entrega 3 (formulários validados, localStorage, jQuery, API fake e API pública).
+
+🚧 **Funcionalidades ainda em desenvolvimento:** o site ainda não contempla todo o escopo proposto no [PRD](docs/prd.md). Ainda faltam o cadastro manual de exercícios (US01), a definição de séries e repetições (US05 e US08), a edição de treinos (US09) e o dashboard com dados reais (US10). As telas Início e Treino em andamento são estáticas.
 
 ## 👨‍💻 Projeto
 
